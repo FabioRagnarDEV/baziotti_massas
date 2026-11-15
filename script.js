@@ -1,356 +1,419 @@
 (() => {
   'use strict';
 
-  const $ = (selector, scope = document) => scope.querySelector(selector);
-  const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
-
-  const products = {
-    'nhoque-recheado': {
-      id: 'NHO-REC',
-      name: 'Nhoque recheado',
-      kicker: 'Artesanal • congelado • 500 g ou 1 kg',
-      description: 'Massa macia, recheios variados e a praticidade de ter um prato especial sempre à mão.',
-      category: 'Nhoques',
-      images: ['assets/images/gnocchi-recheado.webp', 'assets/images/rotulo-recheado.webp'],
-      flavors: ['Brócolis com queijo e bacon', 'Frango com requeijão', 'Presunto e queijo', 'Calabresa com queijo', 'Queijo', 'Queijo com bacon', '4 queijos', 'Brócolis com queijo', 'Peito de peru com queijo', 'Costela com queijo', 'Carne seca com queijo'],
-      packaging: '<div class="packaging-preview"><img src="assets/images/rotulo-recheado.webp" alt="Embalagem do nhoque recheado"><div><h3>Pronto para o freezer</h3><p>Apresentações congeladas. O rótulo identifica recheio, molho, peso, conservação, validade e preparo.</p></div></div>',
-      ingredients: '<h3>Informação que acompanha cada sabor</h3><p>A composição muda conforme o recheio escolhido. Consulte no rótulo da embalagem a lista completa de ingredientes, alergênicos e a declaração nutricional da opção selecionada.</p><div class="info-note">Para restrições alimentares, confirme sempre as informações da embalagem correspondente antes do consumo.</div>',
-      prepare: '<h3>Do freezer ao prato</h3><p>A embalagem informa as orientações de forno ou micro-ondas para a apresentação escolhida. Mantenha o produto congelado e siga o tempo e a potência indicados no rótulo.</p>'
+  const PHONE = '5519997012034';
+  const PRODUCTS = [
+    {
+      id: 'NHO-REC', profile: 'casa', category: 'Nhoques', name: 'Nhoques recheados',
+      image: 'assets/images/hero-nhoque.webp', tag: 'Para compartilhar', pack: 'Opções de 500 g com molho e queijo',
+      description: 'Nhoques artesanais recheados, práticos para levar à mesa e feitos em uma variedade de sabores.',
+      flavors: ['Brócolis com queijo e bacon','Frango com requeijão','Presunto e queijo','Calabresa com queijo','Queijo','Queijo com bacon','4 queijos','Peito de peru com queijo','Costela com queijo','Carne seca com queijo'],
+      packages: ['assets/images/nhoque-rotulo-recheado.webp','assets/images/nhoques-embalados.webp'],
+      ingredients: 'Os ingredientes e alergênicos variam conforme o recheio. Consulte o rótulo correspondente ao sabor escolhido antes do consumo.',
+      preparation: 'Cubra os nhoques com bastante molho. No forno preaquecido a 180 °C, aqueça por aproximadamente 15 minutos. No micro-ondas, aqueça inicialmente por 5 minutos e ajuste o tempo conforme necessário.'
     },
-    'nhoque-tradicional': {
-      id: 'NHO-TRA',
-      name: 'Nhoque tradicional',
-      kicker: 'Cinco massas • congelado • pacote de 1 kg',
-      description: 'Uma base versátil para criar seu prato com o molho e os acompanhamentos que preferir.',
-      category: 'Nhoques',
-      images: ['assets/images/hero-gnocchi.webp', 'assets/images/rotulo-tradicional.webp'],
-      flavors: ['Batata', 'Mandioquinha', 'Abóbora cabotiá', 'Batata-doce', 'Espinafre'],
-      packaging: '<div class="packaging-preview"><img src="assets/images/rotulo-tradicional.webp" alt="Rótulo do nhoque tradicional"><div><h3>Pacote de 1 kg</h3><p>Produto congelado. O rótulo reúne sabor, modo de preparo, ingredientes, alergênicos, conservação, validade e informação nutricional.</p></div></div>',
-      ingredients: '<h3>Base informada no rótulo</h3><p>Água, farinha de trigo, batata, leite integral, margarina, caldo de galinha em pó e sal refinado.</p><p><strong>Declarações do rótulo:</strong> baixo teor em lactose e contém glúten. Contém leite, derivados da soja, derivados do leite e derivados do trigo.</p><div class="info-note">A composição pode variar conforme o sabor da massa. Confirme o rótulo da opção escolhida.</div>',
-      prepare: '<h3>Forno ou micro-ondas</h3><p>O rótulo orienta cobrir os nhoques com bastante molho. Para o forno, há indicação de pré-aquecimento a 180 °C; para o micro-ondas, use potência média. Siga os tempos completos da embalagem.</p>'
+    {
+      id: 'NHO-TRA', profile: 'casa', category: 'Nhoques', name: 'Nhoques tradicionais',
+      image: 'assets/images/nhoque-prato.webp', tag: 'Sabor caseiro', pack: 'Massas tradicionais congeladas',
+      description: 'A textura e o cuidado de uma massa artesanal para combinar com o molho de sua preferência.',
+      flavors: ['Batata','Mandioquinha','Abóbora cabotiá','Batata-doce','Espinafre'],
+      packages: ['assets/images/nhoque-rotulo-tradicional.webp','assets/images/nhoque-tradicional-embalagem.webp'],
+      ingredients: 'A composição depende da massa escolhida. A embalagem do nhoque de batata informa presença de glúten e derivados de leite, soja e trigo. Confirme sempre o rótulo da opção escolhida.',
+      preparation: 'Cubra os nhoques com o molho de sua preferência. No forno preaquecido a 180 °C, aqueça por aproximadamente 15 minutos. No micro-ondas, aqueça inicialmente por 5 minutos e ajuste com cuidado.'
     },
-    'canelone': {
-      id: 'CAN-001',
-      name: 'Canelone',
-      kicker: 'Com molho caseiro • congelado • 450 g a 500 g',
-      description: 'Massa recheada com molho ao sugo e queijo, pensada para levar praticidade e aconchego à mesa.',
-      category: 'Para o forno',
-      images: ['assets/images/canelone-prato.webp', 'assets/images/canelone-embalagem.webp'],
-      flavors: ['Presunto e queijo', 'Frango com requeijão', 'Peito de peru com queijo', 'Ricota com cenoura', 'Queijo'],
-      packaging: '<div class="packaging-preview"><img src="assets/images/canelone-embalagem.webp" alt="Embalagem do canelone"><div><h3>Marmitinha congelada</h3><p>Apresentação de 450 g a 500 g, com molho caseiro ao sugo e queijo. A embalagem identifica o recheio escolhido e traz as orientações do produto.</p></div></div>',
-      ingredients: '<h3>Ingredientes e alergênicos</h3><p>Os ingredientes e alergênicos variam conforme o recheio. Confira a lista completa no rótulo da embalagem correspondente à opção escolhida antes do consumo.</p><div class="info-note">Se você possui alergia ou restrição alimentar, confirme as informações do sabor diretamente com a Baziotti no atendimento.</div>',
-      prepare: '<h3>Praticidade no preparo</h3><p>Mantenha congelado e siga as instruções de preparo descritas no rótulo da apresentação escolhida.</p>'
+    {
+      id: 'CAN-001', profile: 'casa', category: 'Canelones', name: 'Canelones recheados',
+      image: 'assets/images/canelone-prato.webp', tag: 'Pronto para aquecer', pack: 'Marmitinhas com molho e queijo',
+      description: 'Canelones recheados em uma apresentação prática, ideal para uma refeição cheia de sabor.',
+      flavors: ['Presunto e queijo','Frango com requeijão','Peito de peru com queijo','Ricota com cenoura','Carne'],
+      packages: ['assets/images/menu-casa-canelones.webp'],
+      ingredients: 'Ingredientes e alergênicos variam conforme o recheio. Consulte a embalagem da apresentação e do sabor escolhidos antes do consumo.',
+      preparation: 'Siga as instruções de preparo presentes na embalagem correspondente ao recheio escolhido.'
     },
-    'pao-de-queijo': {
-      id: 'PAO-GOU',
-      name: 'Pão de queijo gourmet',
-      kicker: 'Pacotes de 1 kg • congelado',
-      description: 'Uma linha de sabores para o café, para receber ou para complementar o mix do seu negócio.',
-      category: 'Para o forno',
-      images: ['assets/images/pao-queijo-cesta.webp', 'assets/images/pao-queijo-mesa.webp'],
-      flavors: ['Tradicional', 'Parmesão', 'Provolone', 'Bacon', 'Calabresa'],
-      packaging: '<div class="packaging-preview"><img src="assets/images/embalagens-mix.webp" alt="Pacotes de produtos congelados"><div><h3>Pacote congelado de 1 kg</h3><p>Cinco opções de sabor para consumo final ou composição de mix para revenda.</p></div></div>',
-      ingredients: '<h3>Composição por sabor</h3><p>Ingredientes e alergênicos podem variar entre Tradicional, Parmesão, Provolone, Bacon e Calabresa. Consulte o rótulo da embalagem escolhida.</p>',
-      prepare: '<h3>Prepare conforme a embalagem</h3><p>Mantenha congelado e siga as instruções de temperatura e tempo indicadas no rótulo do produto.</p>'
+    {
+      id: 'PAO-GOU', profile: 'casa', category: 'Pães de queijo', name: 'Pão de queijo gourmet',
+      image: 'assets/images/pao-de-queijo.webp', tag: 'Crocante e macio', pack: 'Pacotes congelados de 1 kg',
+      description: 'Opções gourmet para o café, o lanche ou aquele momento que pede algo especial.',
+      flavors: ['Tradicional','Parmesão','Provolone','Bacon','Calabresa'],
+      packages: ['assets/images/paes-de-queijo-embalados.webp','assets/images/menu-casa-pao-queijo.webp'],
+      ingredients: 'Os ingredientes variam de acordo com o sabor. Consulte a lista e os alergênicos na embalagem do produto escolhido.',
+      preparation: 'A embalagem orienta assar em forno a 200 °C por cerca de 20 minutos. Ajuste o tempo ao seu forno e confirme as instruções do rótulo.'
     },
-    'molhos': {
-      id: 'MOL-ART',
-      name: 'Molhos artesanais',
-      kicker: 'Para acompanhar suas massas',
-      description: 'O toque final para completar o preparo e criar uma refeição ainda mais acolhedora.',
-      category: 'Acompanhamentos',
-      images: ['assets/images/molho-sugo.webp', 'assets/images/gnocchi-sugo.webp'],
-      flavors: ['Ao sugo', 'Branco'],
-      packaging: '<div class="packaging-preview"><img src="assets/images/molho-sugo.webp" alt="Potes de molho artesanal"><div><h3>Pronto para acompanhar</h3><p>Escolha entre molho ao sugo e molho branco para completar sua massa.</p></div></div>',
-      ingredients: '<h3>Escolha seu molho</h3><p>A composição é específica de cada opção. Consulte o rótulo do molho ao sugo ou do molho branco antes do consumo.</p>',
-      prepare: '<h3>Para finalizar</h3><p>Siga as orientações de conservação e aquecimento presentes na embalagem da opção selecionada.</p>'
+    {
+      id: 'MOL-ART', profile: 'casa', category: 'Molhos', name: 'Molhos artesanais',
+      image: 'assets/images/molho-sugo.webp', tag: 'Para acompanhar', pack: 'Molho ao sugo e molho branco',
+      description: 'Molhos para completar o preparo das massas e deixar a experiência ainda mais prática.',
+      flavors: ['Molho ao sugo','Molho branco'], packages: [],
+      ingredients: 'Consulte os ingredientes, alergênicos, validade e conservação na embalagem da opção escolhida.',
+      preparation: 'Aqueça conforme as orientações da embalagem e combine com a massa de sua preferência.'
+    },
+    {
+      id: 'REV-NHO-R', profile: 'revenda', category: 'Nhoques', name: 'Nhoques recheados',
+      image: 'assets/images/nhoques-embalados.webp', tag: 'Linha para revenda', pack: 'Pacotes de 1 kg · congelados',
+      description: 'Variedade de recheios em embalagens práticas para exposição, armazenamento e venda.',
+      flavors: ['Brócolis com queijo e bacon','Frango com requeijão','Presunto e queijo','Calabresa com queijo','Peito de peru com queijo','Brócolis com queijo','Queijo com bacon','Queijo','4 queijos','Costela com queijo','Carne seca com queijo','Pernil com queijo'],
+      packages: ['assets/images/nhoque-rotulo-recheado.webp','assets/images/menu-revenda-nhoques.webp'],
+      ingredients: 'Os ingredientes e alergênicos variam conforme o recheio. A apresentação comercial deve sempre acompanhar o rótulo da opção escolhida.',
+      preparation: 'Produto congelado. Oriente o consumidor a seguir o modo de preparo impresso na embalagem.'
+    },
+    {
+      id: 'REV-NHO-T', profile: 'revenda', category: 'Nhoques', name: 'Nhoques tradicionais',
+      image: 'assets/images/nhoque-tradicional-embalagem.webp', tag: 'Linha para revenda', pack: 'Pacotes de 1 kg · congelados',
+      description: 'Cinco opções de massa tradicional para ampliar a variedade do ponto de venda.',
+      flavors: ['Mandioquinha','Abóbora cabotiá','Batata-doce','Espinafre','Batata'],
+      packages: ['assets/images/nhoque-rotulo-tradicional.webp','assets/images/menu-revenda-nhoques.webp'],
+      ingredients: 'A composição depende da massa escolhida. Consulte o rótulo de cada opção para ingredientes e alergênicos.',
+      preparation: 'Produto congelado. O modo de preparo acompanha a embalagem para orientação do consumidor.'
+    },
+    {
+      id: 'REV-CAN', profile: 'revenda', category: 'Canelones', name: 'Canelones para revenda',
+      image: 'assets/images/canelone-prato.webp', tag: 'Bandejas para exposição', pack: 'Bandejas de 450 g a 500 g',
+      description: 'Canelones congelados em bandejas que servem de duas a três pessoas, conforme o cardápio comercial.',
+      flavors: ['Presunto e queijo','Peito de peru','Frango','Queijo','Ricota','Carne'],
+      packages: ['assets/images/menu-revenda-canelones.webp'],
+      ingredients: 'Ingredientes e alergênicos variam conforme o recheio. Consulte o rótulo da opção escolhida antes da comercialização.',
+      preparation: 'Produto congelado. As orientações específicas devem ser verificadas na embalagem correspondente.'
+    },
+    {
+      id: 'REV-PAO', profile: 'revenda', category: 'Pães de queijo', name: 'Pão de queijo gourmet',
+      image: 'assets/images/paes-de-queijo-embalados.webp', tag: 'Mix para o seu negócio', pack: 'Pacotes de 1 kg · cardápio acima de 5 kg',
+      description: 'Linha de pães de queijo sem aromatizantes e essências, em cinco sabores para compor seu mix.',
+      flavors: ['Tradicional','Parmesão','Provolone','Calabresa','Bacon'],
+      packages: ['assets/images/paes-de-queijo-embalados.webp','assets/images/menu-revenda-pao-queijo.webp'],
+      ingredients: 'Consulte ingredientes, alergênicos e informações nutricionais na embalagem do sabor escolhido.',
+      preparation: 'Produto congelado. As instruções de forno acompanham a embalagem.'
+    },
+    {
+      id: 'REV-MOL', profile: 'revenda', category: 'Molhos', name: 'Molhos artesanais',
+      image: 'assets/images/molho-sugo.webp', tag: 'Complemente o mix', pack: 'Molho ao sugo e molho branco',
+      description: 'Opções para complementar a linha de massas e ampliar as combinações oferecidas ao cliente.',
+      flavors: ['Molho ao sugo','Molho branco'], packages: [],
+      ingredients: 'Consulte a embalagem de cada opção para composição, alergênicos, validade e conservação.',
+      preparation: 'As orientações de aquecimento e conservação acompanham a embalagem.'
     }
-  };
+  ];
 
-  const menus = {
-    home: [
-      { name: 'Nhoques recheados', image: 'assets/images/cardapio-varejo-nhoque.webp', code: 'Cardápio varejo — nhoques' },
-      { name: 'Canelones', image: 'assets/images/cardapio-varejo-canelone.webp', code: 'Cardápio varejo — canelones' },
-      { name: 'Pão de queijo gourmet', image: 'assets/images/cardapio-varejo-pao.webp', code: 'Cardápio varejo — pão de queijo' }
+  const MENUS = {
+    casa: [
+      { title: 'Nhoques', image: 'assets/images/menu-casa-nhoques.webp', alt: 'Cardápio de nhoques para consumidor final' },
+      { title: 'Canelones', image: 'assets/images/menu-casa-canelones.webp', alt: 'Cardápio de canelones para consumidor final' },
+      { title: 'Pão de queijo gourmet', image: 'assets/images/menu-casa-pao-queijo.webp', alt: 'Cardápio de pão de queijo para consumidor final' }
     ],
-    business: [
-      { name: 'Nhoques para revenda', image: 'assets/images/cardapio-revenda-nhoque.webp', code: 'Cardápio revenda — nhoques' },
-      { name: 'Canelones para revenda', image: 'assets/images/cardapio-revenda-canelone.webp', code: 'Cardápio revenda — canelones' },
-      { name: 'Pão de queijo para revenda', image: 'assets/images/cardapio-revenda-pao.webp', code: 'Cardápio revenda — pão de queijo' }
+    revenda: [
+      { title: 'Nhoques para revenda', image: 'assets/images/menu-revenda-nhoques.webp', alt: 'Cardápio de nhoques recheados e tradicionais para revenda' },
+      { title: 'Canelones para revenda', image: 'assets/images/menu-revenda-canelones.webp', alt: 'Cardápio de canelones para revenda' },
+      { title: 'Pão de queijo para revenda', image: 'assets/images/menu-revenda-pao-queijo.webp', alt: 'Cardápio de pão de queijo gourmet para revenda' }
     ]
   };
 
   const state = {
-    profile: localStorage.getItem('baziotti-profile') || 'home',
-    menuProfile: 'home',
-    currentProduct: null,
-    currentImage: 0,
-    selectedFlavor: '',
+    profile: localStorage.getItem('baziotti-profile') || 'casa',
+    filter: 'Todos',
+    selection: JSON.parse(localStorage.getItem('baziotti-selection') || '[]'),
+    activeProduct: null,
+    activeTab: 'escolher',
+    activeFlavor: '',
     quantity: 1,
-    bag: JSON.parse(localStorage.getItem('baziotti-bag') || '[]')
+    menuProfile: 'casa'
   };
+  if (!['casa','revenda'].includes(state.profile)) state.profile = 'casa';
+  if (!Array.isArray(state.selection)) state.selection = [];
 
-  const productDrawer = $('#productDrawer');
-  const bagDrawer = $('#bagDrawer');
-  const backdrop = $('[data-drawer-backdrop]');
-  const profileDialog = $('#profileDialog');
-  const lightbox = $('#menuLightbox');
-  let lastFocus = null;
+  const $ = (selector, context = document) => context.querySelector(selector);
+  const $$ = (selector, context = document) => [...context.querySelectorAll(selector)];
+  const productGrid = $('#product-grid');
+  const filters = $('#product-filters');
+  const menuGrid = $('#menu-grid');
+  const productDialog = $('#product-dialog');
+  const menuDialog = $('#menu-dialog');
+  const selectionDialog = $('#selection-dialog');
+  const toast = $('#toast');
 
-  function setProfile(profile, options = {}) {
+  function profileLabel(profile = state.profile) {
+    return profile === 'revenda' ? 'Revenda e distribuição' : 'Consumidor final';
+  }
+
+  function setProfile(profile, { scroll = false } = {}) {
     state.profile = profile;
+    state.filter = 'Todos';
+    state.menuProfile = profile;
     localStorage.setItem('baziotti-profile', profile);
-    document.body.dataset.profile = profile;
-    $$('[data-home-copy]').forEach(el => el.hidden = profile !== 'home');
-    $$('[data-business-copy]').forEach(el => el.hidden = profile !== 'business');
-    $$('[data-set-profile]').forEach(btn => btn.classList.toggle('is-active', btn.dataset.setProfile === profile));
-    $('[data-profile-label]').textContent = profile === 'home' ? 'Minha casa' : 'Meu negócio';
-    $('.audience-result').textContent = profile === 'home' ? 'Uma experiência feita para você.' : 'Uma seleção pensada para seu negócio.';
-    if (!options.keepMenus) renderMenus(profile);
-    updateWhatsApp();
+    $$('[data-profile]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.profile === profile)));
+    $('#catalog-kicker').textContent = profile === 'revenda' ? 'Seleção para revenda' : 'Feito para sua casa';
+    $('#catalog-title').innerHTML = profile === 'revenda' ? 'Monte um mix para <em>o seu negócio</em>' : 'Escolha seu próximo <em>momento à mesa</em>';
+    $('#catalog-intro').textContent = profile === 'revenda' ? 'Escolha produtos, sabores e quantidades para solicitar uma cotação organizada pelo WhatsApp.' : 'Explore as opções, escolha sabores e reúna tudo em uma única consulta.';
+    $('#catalog-cta-label').textContent = profile === 'revenda' ? 'Seu mix para revenda' : 'Sua seleção';
+    $('#catalog-cta-title').textContent = profile === 'revenda' ? 'Pronto para consultar condições comerciais?' : 'Viu algo que combina com você?';
+    renderFilters();
+    renderProducts();
+    renderMenus(profile);
+    updateSelectionUI();
+    if (scroll) setTimeout(() => $('#produtos').scrollIntoView({ behavior: 'smooth', block: 'start' }), 20);
   }
 
-  function openProfile() {
-    lastFocus = document.activeElement;
-    profileDialog.showModal();
+  function renderFilters() {
+    const categories = ['Todos', ...new Set(PRODUCTS.filter(p => p.profile === state.profile).map(p => p.category))];
+    filters.innerHTML = categories.map(category => `<button type="button" data-filter="${category}" aria-pressed="${String(category === state.filter)}">${category}</button>`).join('');
   }
 
-  function chooseProfile(profile) {
-    setProfile(profile);
-    profileDialog.close();
-    if (profile === 'business') $('#revenda').scrollIntoView({ behavior: 'smooth' });
-    else $('#sabores').scrollIntoView({ behavior: 'smooth' });
+  function renderProducts() {
+    const visible = PRODUCTS.filter(p => p.profile === state.profile && (state.filter === 'Todos' || p.category === state.filter));
+    productGrid.innerHTML = visible.map((product, index) => `
+      <article class="product-card reveal visible ${index === 0 && visible.length > 3 ? 'is-wide' : ''}" tabindex="0" role="button" aria-label="Conhecer ${product.name}" data-product-id="${product.id}">
+        <div class="product-card-media">
+          <img src="${product.image}" alt="${product.name} Baziotti" loading="lazy">
+          <span class="product-card-badge">${product.tag}</span>
+        </div>
+        <div class="product-card-content">
+          <h3>${product.name}</h3>
+          <p>${product.description}</p>
+          <div class="product-card-footer"><span>${product.pack}</span><span aria-hidden="true">→</span></div>
+        </div>
+      </article>`).join('');
   }
 
-  function openDrawer(productId) {
-    const product = products[productId];
+  function renderMenus(profile = state.menuProfile) {
+    state.menuProfile = profile;
+    $$('[data-menu-profile]').forEach(button => button.setAttribute('aria-selected', String(button.dataset.menuProfile === profile)));
+    menuGrid.innerHTML = MENUS[profile].map((menu, index) => `
+      <button class="menu-card reveal visible" type="button" data-menu-index="${index}" data-menu-profile-value="${profile}">
+        <span class="menu-card-image"><img src="${menu.image}" alt="${menu.alt}" loading="lazy"></span>
+        <span class="menu-card-copy"><strong>${menu.title}</strong><span>Ampliar ↗</span></span>
+      </button>`).join('');
+    $('#reseller-menu-action').hidden = profile !== 'revenda';
+  }
+
+  function openProduct(id) {
+    const product = PRODUCTS.find(item => item.id === id);
     if (!product) return;
-    lastFocus = document.activeElement;
-    state.currentProduct = productId;
-    state.currentImage = 0;
-    state.selectedFlavor = product.flavors[0];
+    if (product.profile !== state.profile) setProfile(product.profile);
+    state.activeProduct = product;
+    state.activeTab = 'escolher';
+    state.activeFlavor = product.flavors[0] || '';
     state.quantity = 1;
-    $('[data-drawer-title]').textContent = product.name;
-    $('[data-drawer-kicker]').textContent = product.kicker;
-    $('[data-drawer-description]').textContent = product.description;
-    $('[data-panel="packaging"]').innerHTML = product.packaging;
-    $('[data-panel="ingredients"]').innerHTML = product.ingredients;
-    $('[data-panel="prepare"]').innerHTML = product.prepare;
-    $('[data-qty]').textContent = state.quantity;
-    $('[data-flavors]').innerHTML = product.flavors.map((flavor, index) => `<button type="button" class="${index === 0 ? 'is-selected' : ''}" data-flavor="${escapeHtml(flavor)}">${escapeHtml(flavor)}</button>`).join('');
-    setDrawerImage();
-    selectTab('choose');
-    backdrop.hidden = false;
-    productDrawer.classList.add('is-open');
-    productDrawer.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('is-locked');
-    setTimeout(() => $('[data-close-drawer]').focus(), 80);
+    $('#product-dialog-image').src = product.image;
+    $('#product-dialog-image').alt = product.name;
+    $('#product-dialog-kicker').textContent = `${profileLabel(product.profile)} · ${product.category}`;
+    $('#product-dialog-title').textContent = product.name;
+    $('#product-dialog-description').textContent = product.description;
+    renderProductPanel();
+    productDialog.showModal();
+    document.body.classList.add('dialog-open');
     const url = new URL(location.href);
-    url.searchParams.set('produto', productId);
+    url.searchParams.set('produto', product.id);
     history.replaceState({}, '', url);
   }
 
-  function closeDrawers() {
-    productDrawer.classList.remove('is-open');
-    bagDrawer.classList.remove('is-open');
-    productDrawer.setAttribute('aria-hidden', 'true');
-    bagDrawer.setAttribute('aria-hidden', 'true');
-    backdrop.hidden = true;
-    document.body.classList.remove('is-locked');
+  function closeProduct() {
+    if (productDialog.open) productDialog.close();
+    document.body.classList.remove('dialog-open');
+    state.activeProduct = null;
     const url = new URL(location.href);
     url.searchParams.delete('produto');
-    history.replaceState({}, '', url);
-    if (lastFocus) lastFocus.focus();
+    history.replaceState({}, '', url.pathname + url.search + url.hash);
   }
 
-  function setDrawerImage() {
-    const product = products[state.currentProduct];
-    const image = product.images[state.currentImage];
-    const img = $('[data-drawer-image]');
-    img.src = image;
-    img.alt = state.currentImage === 0 ? product.name : `Embalagem de ${product.name}`;
-    $('[data-image-counter]').textContent = `${state.currentImage + 1} / ${product.images.length}`;
+  function renderProductPanel() {
+    const product = state.activeProduct;
+    if (!product) return;
+    $$('.detail-tabs button').forEach(button => button.setAttribute('aria-selected', String(button.dataset.detailTab === state.activeTab)));
+    const panel = $('#product-dialog-panel');
+    let html = '';
+    if (state.activeTab === 'escolher') {
+      html = `<div class="dialog-panel"><h3>Qual opção interessa?</h3><div class="flavor-grid">${product.flavors.map(flavor => `<button class="flavor-chip" type="button" data-flavor="${flavor}" aria-pressed="${String(flavor === state.activeFlavor)}">${flavor}</button>`).join('')}</div><div class="choice-row"><div><span class="overline" style="color:var(--wine)">Quantidade</span><div class="quantity-control"><button type="button" data-quantity="minus" aria-label="Diminuir quantidade">−</button><output>${state.quantity}</output><button type="button" data-quantity="plus" aria-label="Aumentar quantidade">+</button></div></div><button class="button button-dark" type="button" data-add-product>Adicionar à seleção</button></div><p class="panel-note">${product.pack}. A disponibilidade, os valores e as condições são confirmados diretamente com a Baziotti.</p></div>`;
+    } else if (state.activeTab === 'embalagem') {
+      html = `<div class="dialog-panel"><h3>Apresentação do produto</h3>${product.packages.length ? `<div class="package-gallery">${product.packages.map((image, i) => `<button type="button" data-package-image="${image}" aria-label="Ampliar imagem ${i + 1}"><img src="${image}" alt="Embalagem ou apresentação de ${product.name}" loading="lazy"></button>`).join('')}</div>` : '<p class="panel-note">A apresentação pode variar. Consulte a Baziotti para confirmar embalagem e quantidade disponíveis.</p>'}</div>`;
+    } else if (state.activeTab === 'ingredientes') {
+      html = `<div class="dialog-panel"><h3>Ingredientes e alergênicos</h3><p class="panel-note">${product.ingredients}</p><p class="panel-note">As informações do rótulo físico do produto escolhido prevalecem. Em caso de restrição alimentar, confirme antes da compra.</p></div>`;
+    } else {
+      html = `<div class="dialog-panel"><h3>Como preparar</h3><p class="panel-note">${product.preparation}</p><p class="panel-note">Mantenha o produto congelado e siga as orientações de conservação e validade da embalagem.</p></div>`;
+    }
+    panel.innerHTML = html;
   }
 
-  function selectTab(tab) {
-    $$('[data-tab]').forEach(button => button.setAttribute('aria-selected', String(button.dataset.tab === tab)));
-    $$('[data-panel]').forEach(panel => panel.hidden = panel.dataset.panel !== tab);
-  }
-
-  function addCurrentProduct() {
-    const product = products[state.currentProduct];
-    const existing = state.bag.find(item => item.id === product.id && item.flavor === state.selectedFlavor && item.profile === state.profile);
+  function addActiveProduct() {
+    const product = state.activeProduct;
+    if (!product) return;
+    const key = `${product.id}|${state.activeFlavor}|${product.profile}`;
+    const existing = state.selection.find(item => item.key === key);
     if (existing) existing.quantity += state.quantity;
-    else state.bag.push({ id: product.id, productId: state.currentProduct, name: product.name, flavor: state.selectedFlavor, quantity: state.quantity, profile: state.profile, image: product.images[0] });
-    persistBag();
-    showToast(`${product.name} adicionado à sua seleção.`);
-    closeDrawers();
+    else state.selection.push({ key, id: product.id, name: product.name, flavor: state.activeFlavor, quantity: state.quantity, profile: product.profile, image: product.image });
+    persistSelection();
+    showToast(`${product.name} adicionado à seleção`);
+    closeProduct();
   }
 
-  function persistBag() {
-    localStorage.setItem('baziotti-bag', JSON.stringify(state.bag));
-    updateBagUI();
+  function persistSelection() {
+    localStorage.setItem('baziotti-selection', JSON.stringify(state.selection));
+    updateSelectionUI();
   }
 
-  function updateBagUI() {
-    const count = state.bag.reduce((sum, item) => sum + item.quantity, 0);
-    $$('[data-bag-count]').forEach(el => el.textContent = count);
-    $('[data-floating-count]').textContent = `${count} ${count === 1 ? 'item' : 'itens'}`;
-    $('[data-floating-bag]').hidden = count === 0;
-    const container = $('[data-bag-items]');
-    container.innerHTML = state.bag.map((item, index) => `
-      <article class="bag-item">
-        <img src="${item.image}" alt="">
-        <div><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.flavor)} • ${item.quantity} ${item.quantity === 1 ? 'unidade' : 'unidades'}<br>${item.profile === 'business' ? 'Para meu negócio' : 'Para minha casa'}</small></div>
-        <button type="button" data-remove-item="${index}">Remover</button>
-      </article>`).join('');
-    $('[data-bag-empty]').hidden = count > 0;
-    $('[data-bag-footer]').hidden = count === 0;
-    $('[data-bag-summary]').textContent = `${count} ${count === 1 ? 'item selecionado' : 'itens selecionados'}`;
-    updateWhatsApp();
+  function updateSelectionUI() {
+    const count = state.selection.reduce((sum, item) => sum + item.quantity, 0);
+    const pill = $('.selection-pill');
+    pill.hidden = count === 0;
+    $('#selection-count').textContent = `${count} ${count === 1 ? 'item' : 'itens'}`;
   }
 
-  function updateWhatsApp() {
-    if (!state.bag.length) return;
-    const intro = 'Olá, Baziotti Massas! Gostaria de consultar a disponibilidade desta seleção:';
-    const lines = state.bag.map((item, index) => `${index + 1}. ${item.name} — ${item.flavor} — qtd. ${item.quantity} [ref. ${item.id}]`);
-    const profiles = [...new Set(state.bag.map(item => item.profile === 'business' ? 'revenda/negócio' : 'consumidor final'))].join(' e ');
-    const message = `${intro}\n\n${lines.join('\n')}\n\nPerfil: ${profiles}.\nPodem informar valores, disponibilidade e prazo?`;
-    $('[data-whatsapp-order]').href = `https://wa.me/5519997012034?text=${encodeURIComponent(message)}`;
+  function renderSelection() {
+    const list = $('#selection-list');
+    const empty = $('#selection-empty');
+    const footer = $('#selection-footer');
+    const items = state.selection;
+    $('#selection-profile').textContent = items.length ? 'Casa e negócio em uma única consulta' : profileLabel();
+    list.innerHTML = items.map((item, index) => `<div class="selection-item"><img src="${item.image}" alt=""><div><strong>${item.name}</strong><small>${profileLabel(item.profile)} · ${item.flavor || 'Opção a confirmar'} · Quantidade: ${item.quantity}</small></div><button type="button" data-remove-index="${index}" aria-label="Remover ${item.name}">×</button></div>`).join('');
+    empty.hidden = items.length > 0;
+    footer.hidden = items.length === 0;
+    if (items.length) $('#selection-whatsapp').href = buildWhatsAppLink();
   }
 
-  function openBag() {
-    lastFocus = document.activeElement;
-    updateBagUI();
-    backdrop.hidden = false;
-    bagDrawer.classList.add('is-open');
-    bagDrawer.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('is-locked');
-    setTimeout(() => $('[data-close-bag]', bagDrawer).focus(), 80);
+  function buildWhatsAppLink() {
+    const lines = ['Olá, Baziotti Massas! Gostaria de consultar esta seleção:',''];
+    state.selection.forEach((item, index) => {
+      lines.push(`${index + 1}. ${item.name}`);
+      lines.push(`   Perfil: ${profileLabel(item.profile)}`);
+      lines.push(`   Opção: ${item.flavor || 'a confirmar'}`);
+      lines.push(`   Quantidade: ${item.quantity}`);
+      lines.push(`   Referência: ${item.id}`);
+    });
+    lines.push('', 'Podem confirmar disponibilidade, valores, condições e prazo?');
+    return `https://wa.me/${PHONE}?text=${encodeURIComponent(lines.join('\n'))}`;
   }
 
-  function renderMenus(profile) {
-    state.menuProfile = profile;
-    $$('[data-menu-profile]').forEach(btn => btn.classList.toggle('is-active', btn.dataset.menuProfile === profile));
-    $('[data-menu-caption]').textContent = profile === 'home' ? 'Seleções para o dia a dia.' : 'Opções para compor seu mix.';
-    $('#menuCarousel').innerHTML = menus[profile].map((menu, index) => `
-      <article class="menu-card" tabindex="0" role="button" data-menu-index="${index}" aria-label="Ampliar ${escapeHtml(menu.name)}">
-        <img src="${menu.image}" alt="${escapeHtml(menu.name)}" loading="lazy">
-        <div class="menu-card-overlay"><strong>${escapeHtml(menu.name)}</strong><span>↗</span></div>
-      </article>`).join('');
+  function openSelection() {
+    renderSelection();
+    selectionDialog.showModal();
+    document.body.classList.add('dialog-open');
   }
 
-  function openLightbox(index) {
-    const menu = menus[state.menuProfile][index];
-    $('[data-lightbox-image]').src = menu.image;
-    $('[data-lightbox-image]').alt = menu.name;
-    $('[data-lightbox-caption]').textContent = menu.name;
-    $('[data-lightbox-whatsapp]').href = `https://wa.me/5519997012034?text=${encodeURIComponent(`Olá, Baziotti Massas! Gostaria de consultar disponibilidade e valores do ${menu.code}.`)}`;
-    lightbox.showModal();
+  function closeSelection() {
+    if (selectionDialog.open) selectionDialog.close();
+    document.body.classList.remove('dialog-open');
+  }
+
+  function openMenu(profile, index) {
+    const menu = MENUS[profile][index];
+    if (!menu) return;
+    $('#menu-dialog-image').src = menu.image;
+    $('#menu-dialog-image').alt = menu.alt;
+    $('#menu-dialog-profile').textContent = profileLabel(profile);
+    $('#menu-dialog-title').textContent = menu.title;
+    $('#menu-dialog-action').textContent = profile === 'revenda' ? 'Montar seleção para revenda' : 'Escolher produtos';
+    $('#menu-dialog-action').dataset.targetProfile = profile;
+    menuDialog.showModal();
+    document.body.classList.add('dialog-open');
+  }
+
+  function closeMenu() {
+    if (menuDialog.open) menuDialog.close();
+    document.body.classList.remove('dialog-open');
   }
 
   function showToast(message) {
-    const toast = $('[data-toast]');
     toast.textContent = message;
-    toast.classList.add('is-visible');
+    toast.classList.add('show');
     clearTimeout(showToast.timer);
-    showToast.timer = setTimeout(() => toast.classList.remove('is-visible'), 2300);
+    showToast.timer = setTimeout(() => toast.classList.remove('show'), 2400);
   }
 
-  function escapeHtml(value) {
-    return String(value).replace(/[&<>'"]/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' })[char]);
-  }
+  document.addEventListener('click', event => {
+    const profileButton = event.target.closest('[data-profile]');
+    if (profileButton) setProfile(profileButton.dataset.profile, { scroll: profileButton.closest('.audience-tabs') !== null });
 
-  // Header and menu
-  addEventListener('scroll', () => $('.site-header').classList.toggle('is-scrolled', scrollY > 20), { passive: true });
-  $('.menu-button').addEventListener('click', event => {
-    const open = event.currentTarget.getAttribute('aria-expanded') === 'true';
-    event.currentTarget.setAttribute('aria-expanded', String(!open));
-    $('#mobileNav').hidden = open;
-  });
-  $$('.mobile-nav a').forEach(link => link.addEventListener('click', () => {
-    $('#mobileNav').hidden = true;
-    $('.menu-button').setAttribute('aria-expanded', 'false');
-  }));
+    const journey = event.target.closest('[data-journey]');
+    if (journey) setProfile(journey.dataset.journey, { scroll: true });
 
-  // Profiles
-  $$('[data-open-profile], .profile-switch').forEach(el => el.addEventListener('click', openProfile));
-  $('[data-close-profile]').addEventListener('click', () => profileDialog.close());
-  $$('[data-choose-profile]').forEach(btn => btn.addEventListener('click', () => chooseProfile(btn.dataset.chooseProfile)));
-  $$('[data-set-profile]').forEach(btn => btn.addEventListener('click', () => setProfile(btn.dataset.setProfile)));
-  $$('[data-business-start]').forEach(btn => btn.addEventListener('click', () => {
-    setProfile('business');
-    $('#sabores').scrollIntoView({ behavior: 'smooth' });
-  }));
+    const filterButton = event.target.closest('[data-filter]');
+    if (filterButton) { state.filter = filterButton.dataset.filter; renderFilters(); renderProducts(); }
 
-  // Product filters and cards
-  $$('[data-filter]').forEach(btn => btn.addEventListener('click', () => {
-    $$('[data-filter]').forEach(item => item.classList.remove('is-active'));
-    btn.classList.add('is-active');
-    const filter = btn.dataset.filter;
-    $$('.product-card').forEach(card => card.classList.toggle('is-filtered', filter !== 'all' && card.dataset.category !== filter));
-  }));
-  $$('.product-card').forEach(card => {
-    card.addEventListener('click', () => openDrawer(card.dataset.product));
-    card.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openDrawer(card.dataset.product); } });
-  });
+    const card = event.target.closest('[data-product-id]');
+    if (card) openProduct(card.dataset.productId);
 
-  // Product drawer
-  $('[data-close-drawer]').addEventListener('click', closeDrawers);
-  backdrop.addEventListener('click', closeDrawers);
-  $('[data-next-image]').addEventListener('click', () => {
-    const length = products[state.currentProduct].images.length;
-    state.currentImage = (state.currentImage + 1) % length;
-    setDrawerImage();
-  });
-  $$('[data-tab]').forEach(btn => btn.addEventListener('click', () => selectTab(btn.dataset.tab)));
-  $('[data-flavors]').addEventListener('click', event => {
-    const button = event.target.closest('[data-flavor]');
-    if (!button) return;
-    state.selectedFlavor = button.dataset.flavor;
-    $$('[data-flavor]').forEach(btn => btn.classList.toggle('is-selected', btn === button));
-  });
-  $('[data-qty-minus]').addEventListener('click', () => { state.quantity = Math.max(1, state.quantity - 1); $('[data-qty]').textContent = state.quantity; });
-  $('[data-qty-plus]').addEventListener('click', () => { state.quantity = Math.min(99, state.quantity + 1); $('[data-qty]').textContent = state.quantity; });
-  $('[data-add-product]').addEventListener('click', addCurrentProduct);
+    const detailTab = event.target.closest('[data-detail-tab]');
+    if (detailTab) { state.activeTab = detailTab.dataset.detailTab; renderProductPanel(); }
 
-  // Bag
-  $$('[data-open-bag]').forEach(btn => btn.addEventListener('click', openBag));
-  $$('[data-close-bag]').forEach(btn => btn.addEventListener('click', closeDrawers));
-  $('[data-bag-items]').addEventListener('click', event => {
-    const remove = event.target.closest('[data-remove-item]');
-    if (!remove) return;
-    state.bag.splice(Number(remove.dataset.removeItem), 1);
-    persistBag();
+    const flavor = event.target.closest('[data-flavor]');
+    if (flavor) { state.activeFlavor = flavor.dataset.flavor; renderProductPanel(); }
+
+    const quantity = event.target.closest('[data-quantity]');
+    if (quantity) { state.quantity = Math.max(1, Math.min(99, state.quantity + (quantity.dataset.quantity === 'plus' ? 1 : -1))); renderProductPanel(); }
+
+    if (event.target.closest('[data-add-product]')) addActiveProduct();
+    if (event.target.closest('[data-close-dialog]')) closeProduct();
+    if (event.target.closest('[data-open-selection]')) openSelection();
+    if (event.target.closest('[data-close-selection]')) closeSelection();
+    if (event.target.closest('[data-close-menu]')) closeMenu();
+
+    const menuTab = event.target.closest('[data-menu-profile]');
+    if (menuTab) renderMenus(menuTab.dataset.menuProfile);
+
+    const menuCard = event.target.closest('[data-menu-index]');
+    if (menuCard) openMenu(menuCard.dataset.menuProfileValue, Number(menuCard.dataset.menuIndex));
+
+    const packageImage = event.target.closest('[data-package-image]');
+    if (packageImage) {
+      $('#product-dialog-image').src = packageImage.dataset.packageImage;
+      $('#product-dialog-image').alt = `Embalagem de ${state.activeProduct.name}`;
+      showToast('Embalagem ampliada no painel');
+    }
+
+    const remove = event.target.closest('[data-remove-index]');
+    if (remove) { state.selection.splice(Number(remove.dataset.removeIndex), 1); persistSelection(); renderSelection(); }
   });
 
-  // Menus
-  $$('[data-menu-profile]').forEach(btn => btn.addEventListener('click', () => renderMenus(btn.dataset.menuProfile)));
-  $('#menuCarousel').addEventListener('click', event => {
-    const card = event.target.closest('[data-menu-index]');
-    if (card) openLightbox(Number(card.dataset.menuIndex));
+  productGrid.addEventListener('keydown', event => {
+    if ((event.key === 'Enter' || event.key === ' ') && event.target.matches('[data-product-id]')) { event.preventDefault(); openProduct(event.target.dataset.productId); }
   });
-  $('#menuCarousel').addEventListener('keydown', event => {
-    const card = event.target.closest('[data-menu-index]');
-    if (card && (event.key === 'Enter' || event.key === ' ')) { event.preventDefault(); openLightbox(Number(card.dataset.menuIndex)); }
-  });
-  $('[data-menu-prev]').addEventListener('click', () => $('#menuCarousel').scrollBy({ left: -380, behavior: 'smooth' }));
-  $('[data-menu-next]').addEventListener('click', () => $('#menuCarousel').scrollBy({ left: 380, behavior: 'smooth' }));
-  $('[data-close-lightbox]').addEventListener('click', () => lightbox.close());
 
-  // Global keys and reveal
-  addEventListener('keydown', event => {
-    if (event.key === 'Escape' && (productDrawer.classList.contains('is-open') || bagDrawer.classList.contains('is-open'))) closeDrawers();
+  $('#menu-dialog-action').addEventListener('click', () => {
+    const target = $('#menu-dialog-action').dataset.targetProfile;
+    closeMenu();
+    if (target) setProfile(target, { scroll: true });
   });
-  const revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
-    if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObserver.unobserve(entry.target); }
-  }), { threshold: .12 });
-  $$('.reveal').forEach(el => revealObserver.observe(el));
 
-  // Initialization
-  $('[data-year]').textContent = new Date().getFullYear();
+  $('#clear-selection').addEventListener('click', () => {
+    state.selection = [];
+    persistSelection();
+    renderSelection();
+    showToast('Seleção limpa');
+  });
+
+  [productDialog, menuDialog, selectionDialog].forEach(dialog => {
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      if (dialog === productDialog) closeProduct();
+      if (dialog === menuDialog) closeMenu();
+      if (dialog === selectionDialog) closeSelection();
+    });
+    dialog.addEventListener('close', () => {
+      document.body.classList.remove('dialog-open');
+      if (dialog === productDialog && state.activeProduct) {
+        state.activeProduct = null;
+        const url = new URL(location.href);
+        url.searchParams.delete('produto');
+        history.replaceState({}, '', url.pathname + url.search + url.hash);
+      }
+    });
+  });
+
+  const menuToggle = $('.menu-toggle');
+  menuToggle.addEventListener('click', () => {
+    const nav = $('#menu-principal');
+    const open = nav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+  });
+  $$('.main-nav a').forEach(link => link.addEventListener('click', () => { $('#menu-principal').classList.remove('open'); menuToggle.setAttribute('aria-expanded','false'); }));
+
+  window.addEventListener('scroll', () => $('.site-header').classList.toggle('scrolled', window.scrollY > 30), { passive: true });
+
+  const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } }), { threshold: .12 });
+  $$('.reveal').forEach(element => observer.observe(element));
+
+  $('#year').textContent = new Date().getFullYear();
   setProfile(state.profile);
-  updateBagUI();
-  const directProduct = new URLSearchParams(location.search).get('produto');
-  if (directProduct && products[directProduct]) setTimeout(() => openDrawer(directProduct), 350);
+  renderMenus(state.profile);
+  updateSelectionUI();
+
+  const requestedProduct = new URLSearchParams(location.search).get('produto');
+  if (requestedProduct) setTimeout(() => openProduct(requestedProduct), 150);
 })();

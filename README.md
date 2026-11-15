@@ -1,44 +1,51 @@
-# Baziotti Massas — landing page
+# Baziotti Massas — landing page atualizada
 
-Landing page estática, responsiva e sem dependências de framework.
+Versão estática, responsiva e sem dependências externas, pronta para GitHub Pages e Vercel.
 
-## Visualização local
+## Principais correções
 
-Abra `index.html` diretamente ou execute:
+- Favicon criado a partir do logotipo fornecido, com versões para navegador, Android e Apple.
+- Jornada de revenda corrigida: **Mostrar seleção para revendas** e **Montar seleção para revenda** exibem os produtos comerciais.
+- Produtos para revenda: nhoques recheados, nhoques tradicionais, canelones, pão de queijo gourmet e molhos artesanais.
+- Cardápios de revenda separados e ampliáveis sem corte (`object-fit: contain`).
+- Seleção de sabores e quantidades com consulta organizada pelo WhatsApp.
+- Visual com inspiração italiana/trattoria, mantendo o caráter artesanal e executivo da marca.
+- Portfólio institucional incluído em `assets/docs/`.
+
+## Publicar na Vercel
+
+1. Extraia este pacote e substitua os arquivos do repositório atual.
+2. Faça commit e push para o GitHub.
+3. Se a Vercel já estiver conectada ao repositório, o novo deploy será automático.
+4. Se for um projeto novo, importe o repositório na Vercel e mantenha **Framework Preset: Other**. Não há comando de build.
+
+## Publicar no GitHub Pages
+
+1. Envie todos os arquivos para a branch publicada (`main`, ou a configurada no repositório).
+2. Em **Settings → Pages**, escolha **Deploy from a branch**.
+3. Selecione a branch e a pasta `/ (root)`.
+
+Os caminhos são relativos e funcionam tanto no domínio raiz quanto em subpastas do GitHub Pages.
+
+## Teste local
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8080
 ```
 
-Acesse `http://localhost:8000`.
+Abra `http://localhost:8080`.
 
-## Publicação no GitHub Pages
+## Arquivos principais
 
-1. Crie um repositório e envie todos os arquivos desta pasta para a branch principal.
-2. Em **Settings > Pages**, escolha **Deploy from a branch**.
-3. Selecione a branch principal e a pasta `/ (root)`.
+- `index.html` — conteúdo e estrutura.
+- `styles.css` — visual e responsividade.
+- `script.js` — produtos, jornada, seleção, modais e WhatsApp.
+- `assets/images/` — imagens otimizadas e ícones.
+- `assets/docs/portfolio-baziotti-massas.pdf` — portfólio institucional.
+- `vercel.json` — cabeçalhos de cache e segurança.
 
-O arquivo `.nojekyll` evita processamento desnecessário do conteúdo estático.
+## Contatos configurados
 
-## Publicação na Vercel
-
-1. Importe o repositório na Vercel.
-2. Selecione **Other** como framework.
-3. Não defina comando de build; o diretório raiz já é publicável.
-
-`vercel.json` inclui URLs limpas, cache para assets e cabeçalhos básicos de segurança.
-
-## Conteúdo e manutenção
-
-- Produtos e textos dos painéis: `script.js`, objeto `products`.
-- Cardápios: `script.js`, objeto `menus`.
-- Contatos: buscar por `5519997012034`, `@baziottimassas` e `baziottimassas@hotmail.com`.
-- Imagens: `assets/images/`.
-- Portfólio institucional: `assets/docs/portfolio-baziotti-massas.pdf`.
-
-Antes de publicar, confirme preços, sabores, regiões atendidas e informações de rótulo com a Baziotti Massas.
-
-
-## Visualizador de cardápios
-
-O zoom responsivo mantém cada cardápio completo dentro da área visível, preserva sua proporção com `object-fit: contain` e reserva espaço para o título e o botão de consulta em telas grandes e pequenas.
+- WhatsApp: (19) 99701-2034
+- Instagram: @baziottimassas
+- E-mail: baziottimassas@hotmail.com

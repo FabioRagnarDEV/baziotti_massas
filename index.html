@@ -2,321 +2,226 @@
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#173c30">
-  <meta name="description" content="Baziotti Massas: nhoques artesanais congelados, canelones, pão de queijo gourmet e molhos para sua casa ou seu negócio.">
-  <meta property="og:title" content="Baziotti Massas | Sabor artesanal, todos os dias">
-  <meta property="og:description" content="Conheça nosso portfólio e monte sua seleção para consultar pelo WhatsApp.">
-  <meta property="og:image" content="assets/images/hero-gnocchi.webp">
-  <title>Baziotti Massas | Artesanal de verdade</title>
-  <link rel="icon" href="assets/images/logo-dark.png" type="image/png">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#15382d">
+  <meta name="description" content="Baziotti Massas: nhoques, canelones, pães de queijo e molhos artesanais para sua casa ou para revenda.">
+  <meta property="og:title" content="Baziotti Massas | Atacado e varejo">
+  <meta property="og:description" content="Massas artesanais congeladas para sua casa e para o seu negócio.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/hero-nhoque.webp">
+  <title>Baziotti Massas | Nhoques &amp; Salgados</title>
+  <link rel="icon" href="assets/images/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicon-180.png">
   <link rel="stylesheet" href="styles.css">
-  <script defer src="script.js"></script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FoodEstablishment","name":"Baziotti Massas","description":"Massas artesanais congeladas para consumidores finais, revendedores e distribuidores.","telephone":"+55 19 99701-2034","email":"baziottimassas@hotmail.com","sameAs":["https://www.instagram.com/baziottimassas"],"areaServed":["Campinas e região","São Paulo","São Carlos e região","Divinolândia"]}
+  </script>
 </head>
-<body data-profile="home">
-  <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
-
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header" id="topo">
-    <div class="header-inner">
-      <a class="brand" href="#inicio" aria-label="Baziotti Massas — início">
-        <img src="assets/images/logo-dark.png" alt="Baziotti Massas">
-      </a>
-      <nav class="desktop-nav" aria-label="Navegação principal">
-        <a href="#quem-somos">Quem somos</a>
-        <a href="#sabores">Sabores</a>
-        <a href="#cardapios">Cardápios</a>
-        <a href="#revenda">Revenda</a>
-        <a href="#contato">Contato</a>
-      </nav>
-      <div class="header-actions">
-        <button class="profile-switch" type="button" aria-haspopup="dialog" aria-controls="profileDialog">
-          <span class="profile-dot" aria-hidden="true"></span>
-          <span data-profile-label>Minha casa</span>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg>
-        </button>
-        <button class="bag-button" type="button" aria-label="Abrir sua seleção" data-open-bag>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l1 13H5L6 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg>
-          <span class="bag-count" data-bag-count>0</span>
-        </button>
-        <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Abrir menu">
-          <span></span><span></span>
-        </button>
-      </div>
-    </div>
-    <nav class="mobile-nav" id="mobileNav" aria-label="Navegação móvel" hidden>
-      <a href="#quem-somos">Quem somos</a>
-      <a href="#sabores">Sabores</a>
+    <a class="brand" href="#inicio" aria-label="Baziotti Massas — início">
+      <img src="assets/images/logo-baziotti.png" alt="Baziotti Massas — Nhoques e Salgados" width="270" height="152">
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal">
+      <span></span><span></span><span></span><span class="sr-only">Abrir menu</span>
+    </button>
+    <nav class="main-nav" id="menu-principal" aria-label="Navegação principal">
+      <a href="#produtos">Produtos</a>
       <a href="#cardapios">Cardápios</a>
-      <a href="#revenda">Revenda</a>
+      <a href="#quem-somos">Quem somos</a>
       <a href="#contato">Contato</a>
     </nav>
+    <div class="profile-switch" aria-label="Escolha do perfil de compra">
+      <button type="button" data-profile="casa" aria-pressed="true">Minha casa</button>
+      <button type="button" data-profile="revenda" aria-pressed="false">Meu negócio</button>
+    </div>
   </header>
 
   <main id="conteudo">
     <section class="hero" id="inicio" aria-labelledby="hero-title">
       <div class="hero-media" aria-hidden="true"></div>
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="hero-content shell">
-        <div class="eyebrow light reveal">Feito em Campinas • sabor que acolhe</div>
-        <h1 id="hero-title" class="reveal">Massa artesanal.<br><em>Memória à mesa.</em></h1>
-        <p class="hero-copy reveal" data-home-copy>Praticidade para o dia a dia, com o cuidado de uma receita feita para reunir.</p>
-        <p class="hero-copy reveal" data-business-copy hidden>Um mix artesanal congelado, padronizado e pronto para conquistar seus clientes.</p>
-        <div class="hero-actions reveal">
-          <a class="button button-gold" href="#sabores" data-home-copy>Escolher para minha casa</a>
-          <a class="button button-gold" href="#revenda" data-business-copy hidden>Montar meu mix</a>
-          <button class="button button-ghost-light" type="button" data-open-profile>Ver opções de compra</button>
+      <div class="hero-overlay"></div>
+      <div class="hero-content reveal">
+        <div class="italian-signature" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="eyebrow">Espírito de trattoria · cuidado de casa</p>
+        <h1 id="hero-title">Qual sabor combina com <em>seu momento?</em></h1>
+        <p class="hero-lead">Massa, molho e afeto: do almoço em família ao mix do seu comércio, uma experiência que aproxima você do produto certo.</p>
+        <div class="hero-actions">
+          <button class="button button-gold" type="button" data-journey="casa">Para minha casa</button>
+          <button class="button button-ghost" type="button" data-journey="revenda">Para meu negócio</button>
+        </div>
+        <div class="hero-notes" aria-label="Diferenciais">
+          <span>Produção diária</span><span>Produtos congelados</span><span>Atacado &amp; varejo</span>
         </div>
       </div>
-      <div class="hero-note" aria-hidden="true"><span>role para descobrir</span><i></i></div>
+      <a class="scroll-cue" href="#jornadas" aria-label="Conhecer as opções"><span></span>Descobrir</a>
     </section>
 
-    <section class="audience-bar" aria-label="Escolha sua experiência">
-      <div class="shell audience-inner">
-        <p>Como você quer viver a Baziotti hoje?</p>
-        <div class="segmented" role="group" aria-label="Perfil de compra">
-          <button type="button" class="is-active" data-set-profile="home">Para minha casa</button>
-          <button type="button" data-set-profile="business">Para meu negócio</button>
-        </div>
-        <span class="audience-result" aria-live="polite">Uma experiência feita para você.</span>
+    <section class="journeys section" id="jornadas" aria-labelledby="journey-title">
+      <div class="section-heading reveal">
+        <p class="eyebrow dark">A mesa muda. O cuidado permanece.</p>
+        <h2 id="journey-title">Sabor para a sua casa.<br><em>Volume para o seu negócio.</em></h2>
+        <p>Escolha uma jornada e veja produtos, cardápios e ações pensados para o seu momento.</p>
       </div>
-    </section>
-
-    <section class="story section" id="quem-somos" aria-labelledby="story-title">
-      <div class="shell story-grid">
-        <div class="story-visual reveal">
-          <figure class="story-main-image">
-            <img src="assets/images/gnocchi-prato.webp" alt="Nhoques Baziotti servidos com molho e queijo" loading="lazy">
-          </figure>
-          <div class="story-stamp" aria-label="Especialistas em nhoques artesanais congelados">
-            <span>Especialistas em</span><strong>Nhoques artesanais</strong><span>congelados</span>
-          </div>
-        </div>
-        <div class="story-copy">
-          <span class="eyebrow reveal">Quem somos</span>
-          <h2 id="story-title" class="reveal">Raízes familiares.<br><em>Qualidade todos os dias.</em></h2>
-          <p class="story-lead reveal">A Baziotti Massas nasceu do cuidado de fazer bem-feito e vem se consolidando em Campinas e região com massas artesanais.</p>
-          <p class="reveal">Somos especializados em nhoques artesanais congelados, desenvolvidos para unir praticidade, qualidade e excelente aceitação — em casa e no ponto de venda.</p>
-          <div class="story-pillars reveal" aria-label="Nossos compromissos">
-            <article><span>01</span><div><strong>Família na origem</strong><small>Cuidado que atravessa cada receita.</small></div></article>
-            <article><span>02</span><div><strong>Produção diária</strong><small>Rotina dedicada ao frescor do processo.</small></div></article>
-            <article><span>03</span><div><strong>Padronização</strong><small>Consistência no sabor e na apresentação.</small></div></article>
-          </div>
-          <a class="text-link reveal" href="#cardapios">Conheça nosso portfólio <span aria-hidden="true">↗</span></a>
-        </div>
+      <div class="journey-grid">
+        <article class="journey-card home-card reveal">
+          <div class="journey-icon" aria-hidden="true">⌂</div>
+          <p class="overline">Consumidor final</p>
+          <h3>Praticidade para sua casa</h3>
+          <p>Porções e opções artesanais para tornar a refeição mais simples — sem abrir mão do sabor.</p>
+          <ul><li>Escolha sabores</li><li>Monte sua seleção</li><li>Consulte no WhatsApp</li></ul>
+          <button class="text-button" type="button" data-journey="casa">Ver seleção para minha casa <span>→</span></button>
+        </article>
+        <article class="journey-card business-card reveal">
+          <div class="journey-icon" aria-hidden="true">▦</div>
+          <p class="overline">Revendedores e distribuidores</p>
+          <h3>Um mix com padrão</h3>
+          <p>Produtos congelados, embalagens práticas e variedade para complementar a oferta do seu comércio.</p>
+          <ul><li>Produtos próprios para exposição</li><li>Pacotes e bandejas para revenda</li><li>Cotação em uma única conversa</li></ul>
+          <button class="text-button" type="button" data-journey="revenda">Mostrar seleção para revendas <span>→</span></button>
+        </article>
       </div>
     </section>
 
-    <section class="manifesto" aria-label="Nosso jeito de fazer">
-      <div class="shell manifesto-inner">
-        <p class="reveal">Do freezer à mesa,</p>
-        <h2 class="reveal">praticidade sem abrir mão do <em>sabor artesanal.</em></h2>
-        <div class="manifesto-points reveal">
-          <span>Produto congelado</span><span>Embalagem prática</span><span>Variedade de sabores</span><span>Padrão profissional</span>
+    <section class="catalog section" id="produtos" aria-labelledby="catalog-title">
+      <div class="catalog-head reveal">
+        <div>
+          <p class="eyebrow dark" id="catalog-kicker">Feito para sua casa</p>
+          <h2 id="catalog-title">Escolha seu próximo <em>momento à mesa</em></h2>
+          <p id="catalog-intro">Explore as opções, escolha sabores e reúna tudo em uma única consulta.</p>
+        </div>
+        <div class="audience-tabs" role="group" aria-label="Mostrar produtos por perfil">
+          <button type="button" data-profile="casa" aria-pressed="true">Minha casa</button>
+          <button type="button" data-profile="revenda" aria-pressed="false">Revenda</button>
         </div>
       </div>
-    </section>
-
-    <section class="products section" id="sabores" aria-labelledby="products-title">
-      <div class="shell">
-        <div class="section-heading">
-          <div>
-            <span class="eyebrow reveal">Descubra os sabores</span>
-            <h2 id="products-title" class="reveal" data-home-copy>Qual vai para a sua mesa?</h2>
-            <h2 class="reveal" data-business-copy hidden>O que combina com seu mix?</h2>
-          </div>
-          <p class="reveal" data-home-copy>Toque em um produto, escolha seu sabor e monte uma seleção do seu jeito.</p>
-          <p class="reveal" data-business-copy hidden>Explore categorias, sabores e embalagens para preparar uma consulta comercial.</p>
+      <div class="filter-row" id="product-filters" aria-label="Filtrar produtos"></div>
+      <div class="product-grid" id="product-grid" aria-live="polite"></div>
+      <div class="catalog-cta reveal" id="catalog-cta">
+        <div>
+          <span class="overline" id="catalog-cta-label">Sua seleção</span>
+          <h3 id="catalog-cta-title">Viu algo que combina com você?</h3>
         </div>
-        <div class="product-filters reveal" role="group" aria-label="Filtrar produtos">
-          <button type="button" class="is-active" data-filter="all">Todos</button>
-          <button type="button" data-filter="nhoques">Nhoques</button>
-          <button type="button" data-filter="forno">Para o forno</button>
-          <button type="button" data-filter="acompanhamentos">Acompanhamentos</button>
-        </div>
-        <div class="product-grid" id="productGrid">
-          <article class="product-card product-card-featured reveal" data-category="nhoques" data-product="nhoque-recheado" tabindex="0" role="button" aria-label="Conhecer Nhoque recheado">
-            <img src="assets/images/gnocchi-recheado.webp" alt="Nhoques recheados ao molho" loading="lazy">
-            <div class="product-overlay"></div>
-            <div class="product-card-copy"><span>11 opções de recheio</span><h3>Nhoque recheado</h3><p>Descobrir sabores <i aria-hidden="true">↗</i></p></div>
-          </article>
-          <article class="product-card reveal" data-category="nhoques" data-product="nhoque-tradicional" tabindex="0" role="button" aria-label="Conhecer Nhoque tradicional">
-            <img src="assets/images/hero-gnocchi.webp" alt="Nhoques tradicionais com molho" loading="lazy">
-            <div class="product-overlay"></div>
-            <div class="product-card-copy"><span>5 opções de massa</span><h3>Nhoque tradicional</h3><p>Descobrir sabores <i aria-hidden="true">↗</i></p></div>
-          </article>
-          <article class="product-card reveal" data-category="forno" data-product="canelone" tabindex="0" role="button" aria-label="Conhecer Canelone">
-            <img src="assets/images/canelone-prato.webp" alt="Canelone ao molho servido em travessa" loading="lazy">
-            <div class="product-overlay"></div>
-            <div class="product-card-copy"><span>Com molho caseiro</span><h3>Canelone</h3><p>Descobrir recheios <i aria-hidden="true">↗</i></p></div>
-          </article>
-          <article class="product-card reveal" data-category="forno" data-product="pao-de-queijo" tabindex="0" role="button" aria-label="Conhecer Pão de queijo gourmet">
-            <img src="assets/images/pao-queijo-cesta.webp" alt="Pães de queijo artesanais em uma cesta" loading="lazy">
-            <div class="product-overlay"></div>
-            <div class="product-card-copy"><span>Pacotes de 1 kg</span><h3>Pão de queijo gourmet</h3><p>Descobrir sabores <i aria-hidden="true">↗</i></p></div>
-          </article>
-          <article class="product-card product-card-wide reveal" data-category="acompanhamentos" data-product="molhos" tabindex="0" role="button" aria-label="Conhecer Molhos artesanais">
-            <img src="assets/images/molho-sugo.webp" alt="Potes de molho artesanal ao sugo" loading="lazy">
-            <div class="product-overlay"></div>
-            <div class="product-card-copy"><span>Para completar o preparo</span><h3>Molhos artesanais</h3><p>Ver opções <i aria-hidden="true">↗</i></p></div>
-          </article>
-        </div>
+        <button class="button button-dark" type="button" data-open-selection>Ver minha seleção</button>
       </div>
     </section>
 
     <section class="menus section" id="cardapios" aria-labelledby="menus-title">
-      <div class="shell">
-        <div class="section-heading menus-heading">
-          <div><span class="eyebrow reveal">Portfólio vivo</span><h2 id="menus-title" class="reveal">Explore. Amplie.<br><em>Escolha.</em></h2></div>
-          <p class="reveal">Navegue pelos cardápios, amplie os detalhes e consulte exatamente o que chamou sua atenção.</p>
-        </div>
-        <div class="menu-toolbar reveal">
-          <div class="segmented menu-segmented" role="group" aria-label="Tipo de cardápio">
-            <button type="button" class="is-active" data-menu-profile="home">Consumidor final</button>
-            <button type="button" data-menu-profile="business">Revenda</button>
-          </div>
-          <span data-menu-caption>Seleções para o dia a dia.</span>
-        </div>
-        <div class="menu-carousel-wrap reveal">
-          <button class="carousel-arrow prev" type="button" data-menu-prev aria-label="Cardápio anterior">←</button>
-          <div class="menu-carousel" id="menuCarousel" tabindex="0" aria-label="Galeria de cardápios"></div>
-          <button class="carousel-arrow next" type="button" data-menu-next aria-label="Próximo cardápio">→</button>
-        </div>
-        <div class="portfolio-actions reveal">
-          <a class="button button-dark" href="assets/docs/portfolio-baziotti-massas.pdf" target="_blank" rel="noopener">Abrir portfólio institucional</a>
-          <p>História, diferenciais, linha comercial e regiões atendidas.</p>
-        </div>
+      <div class="section-heading centered reveal">
+        <p class="eyebrow dark">Cardápios completos</p>
+        <h2 id="menus-title">Veja cada detalhe, <em>sem cortes.</em></h2>
+        <p>Alterne entre varejo e revenda. Toque em um cardápio para ampliar mantendo a imagem inteira.</p>
+      </div>
+      <div class="menu-tabs" role="tablist" aria-label="Tipo de cardápio">
+        <button type="button" role="tab" aria-selected="true" data-menu-profile="casa">Consumidor final</button>
+        <button type="button" role="tab" aria-selected="false" data-menu-profile="revenda">Revenda</button>
+      </div>
+      <div class="menu-grid" id="menu-grid"></div>
+      <div class="menu-action" id="reseller-menu-action" hidden>
+        <button class="button button-gold" type="button" data-journey="revenda">Montar seleção para revenda</button>
       </div>
     </section>
 
-    <section class="business section" id="revenda" aria-labelledby="business-title">
-      <div class="business-image" aria-hidden="true"><img src="assets/images/embalagens-gnocchi.webp" alt="" loading="lazy"></div>
-      <div class="shell business-grid">
-        <div class="business-copy reveal">
-          <span class="eyebrow light">Para revendedores e distribuidores</span>
-          <h2 id="business-title">Um mix com sabor.<br><em>Uma parceria com padrão.</em></h2>
-          <p>Produtos congelados, embalagens práticas e variedade para complementar sua oferta. Atendemos Campinas e região, São Paulo, São Carlos e região e Divinolândia.</p>
-          <div class="business-benefits">
-            <span>Produção contínua</span><span>Padronização</span><span>Facilidade de armazenamento</span><span>Variedade</span>
-          </div>
-          <button class="button button-gold" type="button" data-business-start>Montar seleção para revenda</button>
+    <section class="about section" id="quem-somos" aria-labelledby="about-title">
+      <div class="about-visual reveal">
+        <img src="assets/images/nhoques-embalados.webp" alt="Nhoques Baziotti embalados e prontos para conservação" loading="lazy">
+        <div class="about-stamp"><strong>Artesanal</strong><span>com padrão profissional</span></div>
+      </div>
+      <div class="about-copy reveal">
+        <p class="eyebrow dark">Quem somos</p>
+        <h2 id="about-title">Raízes familiares.<br><em>Dedicação em cada pacote.</em></h2>
+        <p class="about-lead">Com raízes familiares e dedicação total à qualidade, a Baziotti Massas vem se consolidando em Campinas e região com massas artesanais.</p>
+        <p>Somos especializados na produção de nhoques artesanais congelados, desenvolvidos para oferecer praticidade, qualidade e excelente aceitação no ponto de venda e pelo público em geral.</p>
+        <p>Trabalhamos com produção diária e padronização, buscando consistência no sabor e na apresentação dos produtos.</p>
+        <div class="about-points">
+          <div><strong>Produção</strong><span>diária e padronizada</span></div>
+          <div><strong>Conservação</strong><span>produtos congelados</span></div>
+          <div><strong>Variedade</strong><span>sabores e formatos</span></div>
         </div>
-        <aside class="business-proof reveal">
-          <span>Onde já estamos</span>
-          <strong>Mercado Hope</strong>
-          <p>Villa Flora • Hortolândia</p>
-          <i>Parcerias com revendedores e distribuidores</i>
-        </aside>
+        <a class="text-link" href="assets/docs/portfolio-baziotti-massas.pdf" target="_blank" rel="noopener">Conhecer o portfólio institucional <span>↗</span></a>
       </div>
     </section>
 
-    <section class="contact-section section" id="contato" aria-labelledby="contact-title">
-      <div class="shell contact-grid">
-        <div class="contact-copy">
-          <span class="eyebrow reveal">Vamos conversar?</span>
-          <h2 id="contact-title" class="reveal">Leve mais sabor para o seu dia — ou para o seu negócio.</h2>
-        </div>
-        <div class="contact-actions reveal">
-          <a class="contact-action whatsapp" href="https://wa.me/5519997012034?text=Ol%C3%A1%2C%20Baziotti%20Massas!%20Gostaria%20de%20conhecer%20os%20produtos." target="_blank" rel="noopener">
-            <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.7a8.5 8.5 0 1 1 16.1-4.2Z"/><path d="M8.2 7.6c.3-.6.6-.6.9-.6h.5c.2 0 .4 0 .6.5l.8 1.9c.1.3.1.5-.1.7l-.6.8c-.2.2-.3.4-.1.7.5 1 1.2 1.8 2.1 2.3.3.2.5.1.7-.1l.8-1c.2-.2.4-.3.7-.2l1.9.9c.3.1.5.3.5.5 0 .3-.1 1.4-.8 2-.7.7-1.6.9-2.7.6-1.2-.3-2.7-1-4.4-2.5-1.4-1.2-2.4-2.7-2.7-3.9-.4-1.4.1-2.2.5-2.6Z"/></svg></span>
-            <span><small>WhatsApp comercial</small><strong>(19) 99701-2034</strong></span><i>↗</i>
-          </a>
-          <a class="contact-action" href="https://www.instagram.com/baziottimassas?exln=MTc5YnI1NmppdmdsbQ==" target="_blank" rel="noopener">
-            <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
-            <span><small>Instagram</small><strong>@baziottimassas</strong></span><i>↗</i>
-          </a>
-          <a class="contact-action" href="mailto:baziottimassas@hotmail.com">
-            <span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
-            <span><small>E-mail</small><strong>baziottimassas@hotmail.com</strong></span><i>↗</i>
-          </a>
-        </div>
+    <section class="steps section" aria-labelledby="steps-title">
+      <div class="section-heading centered reveal">
+        <p class="eyebrow dark">Da descoberta à conversa</p>
+        <h2 id="steps-title">Simples para escolher.<br><em>Fácil para consultar.</em></h2>
+      </div>
+      <ol class="steps-grid">
+        <li class="reveal"><span>01</span><h3>Escolha seu perfil</h3><p>Casa ou revenda: a vitrine se adapta ao seu objetivo.</p></li>
+        <li class="reveal"><span>02</span><h3>Explore e selecione</h3><p>Abra os produtos, escolha sabores e informe quantidades.</p></li>
+        <li class="reveal"><span>03</span><h3>Converse com a Baziotti</h3><p>Envie sua seleção organizada pelo WhatsApp para confirmar disponibilidade.</p></li>
+      </ol>
+    </section>
+
+    <section class="contact-banner" id="contato" aria-labelledby="contact-title">
+      <div class="contact-copy reveal">
+        <p class="eyebrow">La tavola è pronta · a mesa está posta</p>
+        <h2 id="contact-title">Leve mais sabor para o seu dia ou <em>para o seu negócio.</em></h2>
+        <p>Atendimento para Campinas e região, São Paulo, São Carlos e região e Divinolândia.</p>
+      </div>
+      <div class="contact-actions reveal">
+        <a class="button button-gold" href="https://wa.me/5519997012034?text=Olá%2C%20Baziotti%20Massas!%20Gostaria%20de%20conhecer%20os%20produtos." target="_blank" rel="noopener">Chamar no WhatsApp</a>
+        <a class="button button-ghost" href="mailto:baziottimassas@hotmail.com">Enviar e-mail</a>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <div class="footer-glow" aria-hidden="true"></div>
-    <div class="shell footer-main">
+    <div class="footer-main">
       <div class="footer-brand">
-        <img src="assets/images/logo-light.png" alt="Baziotti Massas">
-        <p>Massas artesanais congeladas, feitas com raízes familiares, dedicação à qualidade e padrão profissional.</p>
-        <span>Campinas • São Paulo</span>
+        <img src="assets/images/logo-baziotti-claro.png" alt="Baziotti Massas — Nhoques e Salgados" width="270" height="152" loading="lazy">
+        <p>Massas artesanais congeladas, feitas com cuidado para sua casa e para o seu negócio.</p>
       </div>
-      <div class="footer-nav">
-        <div><strong>Descubra</strong><a href="#quem-somos">Quem somos</a><a href="#sabores">Nossos sabores</a><a href="#cardapios">Cardápios</a></div>
-        <div><strong>Para seu negócio</strong><a href="#revenda">Revenda</a><button type="button" data-business-start>Montar meu mix</button><a href="assets/docs/portfolio-baziotti-massas.pdf" target="_blank" rel="noopener">Portfólio PDF</a></div>
-      </div>
-      <div class="footer-contact">
-        <strong>Fale com a Baziotti</strong>
-        <a href="https://wa.me/5519997012034" target="_blank" rel="noopener"><span>WhatsApp</span>(19) 99701-2034</a>
-        <a href="https://www.instagram.com/baziottimassas?exln=MTc5YnI1NmppdmdsbQ==" target="_blank" rel="noopener"><span>Instagram</span>@baziottimassas</a>
-        <a href="mailto:baziottimassas@hotmail.com"><span>E-mail</span>baziottimassas@hotmail.com</a>
-      </div>
+      <div class="footer-column"><h2>Navegue</h2><a href="#produtos">Produtos</a><a href="#cardapios">Cardápios</a><a href="#quem-somos">Quem somos</a><a href="assets/docs/portfolio-baziotti-massas.pdf" target="_blank" rel="noopener">Portfólio em PDF</a></div>
+      <div class="footer-column"><h2>Contato</h2><a href="https://wa.me/5519997012034" target="_blank" rel="noopener">WhatsApp · (19) 99701-2034</a><a href="mailto:baziottimassas@hotmail.com">baziottimassas@hotmail.com</a><a href="https://www.instagram.com/baziottimassas" target="_blank" rel="noopener">Instagram · @baziottimassas</a></div>
+      <div class="footer-column"><h2>Atendimento</h2><p>Atacado e varejo</p><p>Campinas/SP e regiões atendidas</p><p>Consulte disponibilidade e entrega.</p></div>
     </div>
-    <div class="shell footer-bottom"><span>© <span data-year></span> Baziotti Massas</span><span>Atacado & varejo • produtos congelados</span><a href="#topo">Voltar ao topo ↑</a></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> Baziotti Massas</span><span>Atacado &amp; varejo</span></div>
   </footer>
 
-  <div class="floating-bag" data-floating-bag hidden>
-    <button type="button" data-open-bag><span><strong data-floating-count>0 itens</strong><small>Ver minha seleção</small></span><i>→</i></button>
-  </div>
+  <button class="selection-pill" type="button" data-open-selection hidden>
+    <span>Sua seleção</span><strong id="selection-count">0 itens</strong><span aria-hidden="true">→</span>
+  </button>
+  <a class="whatsapp-float" href="https://wa.me/5519997012034" target="_blank" rel="noopener" aria-label="Conversar com a Baziotti Massas pelo WhatsApp">WhatsApp</a>
 
-  <dialog class="profile-dialog" id="profileDialog" aria-labelledby="profileTitle">
-    <button class="dialog-close" type="button" data-close-profile aria-label="Fechar">×</button>
-    <span class="eyebrow">Uma jornada para cada momento</span>
-    <h2 id="profileTitle">O que você procura hoje?</h2>
-    <div class="profile-options">
-      <button type="button" data-choose-profile="home"><span>01</span><strong>Sabores para minha casa</strong><small>Explore pratos, recheios e praticidade.</small><i>→</i></button>
-      <button type="button" data-choose-profile="business"><span>02</span><strong>Produtos para meu negócio</strong><small>Monte um mix e consulte condições.</small><i>→</i></button>
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+    <button class="dialog-close" type="button" data-close-dialog aria-label="Fechar">×</button>
+    <div class="product-dialog-layout">
+      <div class="product-dialog-media"><img id="product-dialog-image" src="" alt=""></div>
+      <div class="product-dialog-content">
+        <p class="eyebrow dark" id="product-dialog-kicker"></p>
+        <h2 id="product-dialog-title"></h2>
+        <p class="product-dialog-lead" id="product-dialog-description"></p>
+        <div class="detail-tabs" role="tablist" aria-label="Detalhes do produto">
+          <button type="button" role="tab" aria-selected="true" data-detail-tab="escolher">Escolher</button>
+          <button type="button" role="tab" aria-selected="false" data-detail-tab="embalagem">Embalagem</button>
+          <button type="button" role="tab" aria-selected="false" data-detail-tab="ingredientes">O que leva?</button>
+          <button type="button" role="tab" aria-selected="false" data-detail-tab="preparo">Preparo</button>
+        </div>
+        <div id="product-dialog-panel"></div>
+      </div>
     </div>
   </dialog>
 
-  <div class="drawer-backdrop" data-drawer-backdrop hidden></div>
-  <aside class="product-drawer" id="productDrawer" aria-hidden="true" aria-labelledby="drawerTitle">
-    <button class="drawer-close" type="button" data-close-drawer aria-label="Fechar detalhes">×</button>
-    <div class="drawer-scroll">
-      <div class="drawer-gallery">
-        <img data-drawer-image src="assets/images/gnocchi-recheado.webp" alt="">
-        <button type="button" data-next-image aria-label="Próxima imagem">Próxima foto <span>→</span></button>
-        <span data-image-counter>1 / 2</span>
-      </div>
-      <div class="drawer-content">
-        <span class="drawer-kicker" data-drawer-kicker>Artesanal e congelado</span>
-        <h2 id="drawerTitle" data-drawer-title>Produto</h2>
-        <p class="drawer-description" data-drawer-description></p>
-        <div class="drawer-tabs" role="tablist" aria-label="Detalhes do produto">
-          <button type="button" role="tab" aria-selected="true" data-tab="choose">Escolher</button>
-          <button type="button" role="tab" aria-selected="false" data-tab="packaging">Embalagem</button>
-          <button type="button" role="tab" aria-selected="false" data-tab="ingredients">O que leva?</button>
-          <button type="button" role="tab" aria-selected="false" data-tab="prepare">Preparo</button>
-        </div>
-        <div class="tab-panel" data-panel="choose">
-          <fieldset class="flavor-field"><legend>Escolha uma opção</legend><div class="flavor-list" data-flavors></div></fieldset>
-          <div class="quantity-row"><span>Quantidade</span><div class="stepper"><button type="button" data-qty-minus aria-label="Diminuir">−</button><strong data-qty>1</strong><button type="button" data-qty-plus aria-label="Aumentar">+</button></div></div>
-        </div>
-        <div class="tab-panel" data-panel="packaging" hidden></div>
-        <div class="tab-panel" data-panel="ingredients" hidden></div>
-        <div class="tab-panel" data-panel="prepare" hidden></div>
-        <button class="button button-dark drawer-add" type="button" data-add-product>Adicionar à minha seleção <span>+</span></button>
-      </div>
-    </div>
-  </aside>
-
-  <aside class="bag-drawer" id="bagDrawer" aria-hidden="true" aria-labelledby="bagTitle">
-    <button class="drawer-close" type="button" data-close-bag aria-label="Fechar seleção">×</button>
-    <div class="bag-head"><span class="eyebrow">Sua seleção</span><h2 id="bagTitle">Quase lá.</h2><p>Revise seus itens e envie uma consulta organizada para a Baziotti.</p></div>
-    <div class="bag-items" data-bag-items></div>
-    <div class="bag-empty" data-bag-empty><strong>Sua seleção está vazia.</strong><p>Explore os sabores e adicione o que mais combina com você.</p><button class="button button-dark" type="button" data-close-bag>Descobrir produtos</button></div>
-    <div class="bag-footer" data-bag-footer hidden>
-      <p><span data-bag-summary></span><small>Disponibilidade e valores serão confirmados no atendimento.</small></p>
-      <a class="button button-whatsapp" data-whatsapp-order href="#" target="_blank" rel="noopener">Consultar pelo WhatsApp <span>↗</span></a>
-    </div>
-  </aside>
-
-  <dialog class="lightbox" id="menuLightbox" aria-labelledby="lightboxTitle">
-    <button class="dialog-close" type="button" data-close-lightbox aria-label="Fechar">×</button>
-    <div class="lightbox-stage"><img data-lightbox-image src="assets/images/cardapio-varejo-nhoque.webp" alt=""><span class="sr-only" id="lightboxTitle">Cardápio ampliado</span></div>
-    <div class="lightbox-actions"><span data-lightbox-caption></span><a class="button button-gold" data-lightbox-whatsapp href="#" target="_blank" rel="noopener">Consultar este cardápio</a></div>
+  <dialog class="menu-dialog" id="menu-dialog" aria-label="Cardápio ampliado">
+    <button class="dialog-close light" type="button" data-close-menu aria-label="Fechar">×</button>
+    <div class="menu-dialog-stage"><img id="menu-dialog-image" src="" alt=""></div>
+    <div class="menu-dialog-bar"><div><span id="menu-dialog-profile"></span><strong id="menu-dialog-title"></strong></div><button class="button button-gold" type="button" id="menu-dialog-action">Adicionar produtos à seleção</button></div>
   </dialog>
 
-  <div class="toast" role="status" aria-live="polite" data-toast>Adicionado à sua seleção.</div>
+  <dialog class="selection-dialog" id="selection-dialog" aria-labelledby="selection-title">
+    <button class="dialog-close" type="button" data-close-selection aria-label="Fechar">×</button>
+    <div class="selection-head"><p class="eyebrow dark" id="selection-profile"></p><h2 id="selection-title">Sua seleção</h2><p>Revise os itens antes de consultar disponibilidade e condições.</p></div>
+    <div class="selection-list" id="selection-list"></div>
+    <div class="selection-empty" id="selection-empty"><strong>Sua seleção ainda está vazia.</strong><p>Explore os produtos e adicione os sabores que interessam a você.</p><button class="button button-dark" type="button" data-close-selection>Explorar produtos</button></div>
+    <div class="selection-footer" id="selection-footer"><button class="clear-selection" type="button" id="clear-selection">Limpar seleção</button><a class="button button-whatsapp" id="selection-whatsapp" href="#" target="_blank" rel="noopener">Consultar pelo WhatsApp</a></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js" defer></script>
 </body>
 </html>
