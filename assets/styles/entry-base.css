@@ -1,0 +1,14 @@
+@font-face{font-family:BaziottiSerif;src:url('../fonts/brand-serif.ttf') format('truetype');font-display:swap}
+@font-face{font-family:BaziottiSans;src:url('../fonts/ui-sans.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:BaziottiSans;src:url('../fonts/ui-sans-bold.ttf') format('truetype');font-weight:700;font-display:swap}
+:root{--cream:#f6f0e4;--green:#123f35;--green-dark:#092820;--gold:#d8aa4c;--ink:#23231e;--serif:BaziottiSerif,Georgia,serif;--sans:BaziottiSans,Arial,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#0b261f}
+body{color:#fff;font-family:var(--sans);line-height:1.65;overflow:hidden;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+button,a{font:inherit}
+button{cursor:pointer}
+h1{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;letter-spacing:-.028em}
+.italian-stripe{display:grid;grid-template-columns:1fr 1fr 1fr;height:5px;width:100%;position:relative;z-index:120}
+.italian-stripe i:nth-child(1){background:#16844b}.italian-stripe i:nth-child(2){background:#fff}.italian-stripe i:nth-child(3){background:#cf2c3a}
+.entrance__button:focus-visible{outline:3px solid #f2c76c;outline-offset:4px}

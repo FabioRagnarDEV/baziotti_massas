@@ -1,0 +1,74 @@
+/* Hero da cantina */
+
+.hero {
+  position: relative;
+  min-height: calc(100svh - 124px);
+  display: flex;
+  align-items: flex-end;
+  isolation: isolate;
+  color: #fff;
+  background: #1a3029;
+}
+
+.hero__image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: url("../images/hero-gnocchi.webp") center 53%/cover no-repeat;
+  animation: hero-breathe 16s ease-in-out infinite alternate;
+}
+
+.hero__shade {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg,rgba(4,24,20,.88) 0%,rgba(4,24,20,.64) 48%,rgba(4,24,20,.2) 100%),linear-gradient(0deg,rgba(4,22,18,.72),transparent 55%);
+}
+
+@keyframes hero-breathe {
+  to {
+    transform: scale(1.035);
+  }
+}
+
+.hero__content {
+  padding: clamp(100px,14vh,170px) 0 60px;
+}
+
+.hero h1 {
+  max-width: 980px;
+}
+
+.hero__lead {
+  max-width: 680px;
+  font-size: 1.14rem;
+  color: #f0e8db;
+  margin: 25px 0 33px;
+}
+
+.hero__actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero__scroll {
+  display: inline-flex;
+  gap: 10px;
+  margin-top: 65px;
+  color: #fff;
+  text-decoration: none;
+  font-size: .73rem;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.hero__scroll span {
+  animation: bob 1.4s infinite;
+}
+
+@keyframes bob {
+  50% {
+    transform: translateY(5px);
+  }
+}

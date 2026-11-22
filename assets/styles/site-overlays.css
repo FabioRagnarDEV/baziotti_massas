@@ -1,0 +1,229 @@
+/* Drawer de produtos, modal e botão do WhatsApp */
+
+.drawer,.whatsapp-modal {
+  position: fixed;
+  z-index: 200;
+  inset: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.drawer.is-open,.whatsapp-modal.is-open {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.drawer__backdrop,.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: rgba(9,20,17,.7);
+  opacity: 0;
+  transition: opacity .35s;
+}
+
+.drawer.is-open .drawer__backdrop,.whatsapp-modal.is-open .modal__backdrop {
+  opacity: 1;
+}
+
+.drawer__panel {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: min(620px,100%);
+  height: 100%;
+  overflow: auto;
+  background: var(--paper);
+  box-shadow: -25px 0 70px rgba(0,0,0,.22);
+  transform: translateX(103%);
+  transition: transform .45s cubic-bezier(.22,.8,.25,1);
+}
+
+.drawer.is-open .drawer__panel {
+  transform: none;
+}
+
+.drawer__close,.modal__close {
+  position: absolute;
+  z-index: 4;
+  right: 18px;
+  top: 18px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(0,0,0,.15);
+  border-radius: 50%;
+  background: rgba(255,255,255,.9);
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+.drawer-product__image {
+  width: 100%;
+  height: 380px;
+  object-fit: cover;
+}
+
+.drawer-product__body {
+  padding: 42px;
+}
+
+.drawer-product__body h2 {
+  font-size: 3.2rem;
+}
+
+.drawer-product__body>p {
+  color: var(--muted);
+}
+
+.drawer-product__section {
+  padding: 23px 0;
+  border-top: 1px solid var(--line);
+}
+
+.drawer-product__section h3 {
+  font-family: var(--sans);
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--wine);
+  margin-bottom: 10px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 7px 11px;
+  font-size: .76rem;
+  background: #fff;
+}
+
+.drawer-product__actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.whatsapp-modal {
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.whatsapp-modal__panel {
+  position: relative;
+  width: min(720px,100%);
+  max-height: calc(100svh - 40px);
+  overflow: auto;
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 55px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(25px) scale(.97);
+  transition: .35s;
+}
+
+.whatsapp-modal.is-open .whatsapp-modal__panel {
+  opacity: 1;
+  transform: none;
+}
+
+.whatsapp-modal h2 {
+  font-size: clamp(2.5rem,6vw,4.7rem);
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.whatsapp-modal__panel>p:not(.eyebrow) {
+  color: var(--muted);
+}
+
+.audience-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin: 30px 0 20px;
+}
+
+.audience-card {
+  min-height: 190px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  padding: 23px;
+  color: var(--ink);
+  transition: .25s;
+}
+
+.audience-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--green);
+  box-shadow: 0 18px 35px rgba(45,39,29,.12);
+}
+
+.audience-card__icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: #eef3ed;
+}
+
+.audience-card__icon img {
+  display: block;
+  object-fit: contain;
+}
+
+.audience-card strong,.audience-card>span:last-child {
+  display: block;
+}
+
+.audience-card strong {
+  font-family: var(--serif);
+  font-size: 1.65rem;
+  font-weight: 500;
+}
+
+.audience-card>span:last-child {
+  color: var(--muted);
+  font-size: .8rem;
+}
+
+.whatsapp-modal small {
+  display: block;
+  color: #766d61;
+}
+
+.whatsapp-float {
+  position: fixed;
+  z-index: 80;
+  right: 22px;
+  bottom: 22px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 50px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #167d51;
+  color: #fff;
+  box-shadow: 0 14px 35px rgba(10,61,39,.28);
+  font-weight: 700;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-2px);
+}

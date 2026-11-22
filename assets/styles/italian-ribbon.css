@@ -1,0 +1,45 @@
+/* Faixa tricolor da identidade italiana */
+
+:root {
+  --italian-ribbon-height: 4px;
+}
+
+.italian-ribbon {
+  position: relative;
+  z-index: 120;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  height: var(--italian-ribbon-height);
+  min-height: var(--italian-ribbon-height);
+  overflow: hidden;
+  line-height: 0;
+}
+
+.italian-ribbon span {
+  display: block;
+  min-width: 0;
+}
+
+.italian-ribbon span:nth-child(1) {
+  background: #16814b;
+}
+
+.italian-ribbon span:nth-child(2) {
+  background: #f8f5ec;
+}
+
+.italian-ribbon span:nth-child(3) {
+  background: #c93b32;
+}
+
+/* Mantém a abertura dentro da altura visível mesmo com a faixa acima. */
+.italian-ribbon + .welcome {
+  min-height: calc(100svh - var(--italian-ribbon-height));
+}
+
+@media (forced-colors: active) {
+  .italian-ribbon {
+    border-bottom: 1px solid CanvasText;
+  }
+}

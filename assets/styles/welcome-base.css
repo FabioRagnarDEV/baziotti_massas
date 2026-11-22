@@ -1,0 +1,45 @@
+/* Tokens e estrutura da abertura imersiva */
+
+:root {
+  --deep: #082820;
+  --green: #0c3028;
+  --green-light: #164b3f;
+  --gold: #d7a63f;
+  --gold-light: #f2d283;
+  --cream: #fff6e8;
+  --serif: "Lora",Georgia,serif;
+  --sans: "Source Sans 3",Arial,sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--deep);
+}
+
+body {
+  min-height: 100svh;
+  overflow: hidden;
+  color: #fff;
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+}
+
+.welcome {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  overflow: hidden;
+  padding: max(28px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(28px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));
+  background: var(--deep);
+}

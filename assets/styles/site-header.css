@@ -1,0 +1,55 @@
+/* Cabeçalho e navegação principal */
+
+.site-header {
+  position: sticky;
+  z-index: 90;
+  top: 0;
+  background: rgba(248,243,232,.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(94,76,52,.13);
+}
+
+.header__inner {
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand img {
+  width: 186px;
+  height: 58px;
+  object-fit: contain;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.site-nav>a {
+  text-decoration: none;
+  font-size: .86rem;
+  font-weight: 600;
+}
+
+.site-nav>a:hover {
+  color: var(--wine);
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  padding: 9px;
+}
+
+.menu-toggle span:not(.sr-only) {
+  display: block;
+  width: 25px;
+  height: 2px;
+  margin: 5px;
+  background: var(--green);
+}

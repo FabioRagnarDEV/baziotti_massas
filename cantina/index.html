@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#123f35">
+  <meta name="description" content="Baziotti Massas — nhoques, canelones, marmitinhas, pão de queijo gourmet e molhos artesanais congelados.">
+  <title>Baziotti Massas | Sabor artesanal</title>
+  <link rel="icon" type="image/png" href="../assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="../assets/icons/icon-180.png">
+  <link rel="manifest" href="../site.webmanifest">
+  <link rel="stylesheet" href="../assets/styles/site.css">
+</head>
+<body>
+  <div class="italian-ribbon" aria-hidden="true"><span></span><span></span><span></span></div>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header" id="inicio">
+    <div class="container header__inner">
+      <a class="brand" href="#inicio" aria-label="Baziotti Massas — início">
+        <img src="../assets/images/logo-baziotti.png" alt="Baziotti Massas">
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span></span><span></span><span></span><span class="sr-only">Abrir menu</span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Navegação principal">
+        <a href="#sabores">Produtos</a>
+        <a href="#experiencia">Sua experiência</a>
+        <a href="#quem-somos">Quem somos</a>
+        <a href="#contato">Contato</a>
+        <button class="button button--small js-whatsapp" type="button" data-context="Quero conhecer os produtos Baziotti Massas">Falar com a Baziotti</button>
+      </nav>
+    </div>
+  </header>
+
+  <div class="heritage-band" aria-label="Diferenciais Baziotti Massas">
+    <div class="heritage-band__track">
+      <span>Raízes familiares</span><i aria-hidden="true">✦</i>
+      <span>Produção diária</span><i aria-hidden="true">✦</i>
+      <span>Congelados com praticidade</span><i aria-hidden="true">✦</i>
+      <span>Artesanal</span><i aria-hidden="true">✦</i>
+      <span aria-hidden="true">Raízes familiares</span><i aria-hidden="true">✦</i>
+      <span aria-hidden="true">Produção diária</span><i aria-hidden="true">✦</i>
+      <span aria-hidden="true">Congelados com praticidade</span><i aria-hidden="true">✦</i>
+      <span aria-hidden="true">Artesanal</span><i aria-hidden="true">✦</i>
+    </div>
+  </div>
+
+  <main id="conteudo">
+    <section class="hero">
+      <div class="hero__image" aria-hidden="true"></div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="container hero__content reveal">
+        <p class="eyebrow eyebrow--light">Baziotti Massas · Campinas e região</p>
+        <h1>Uma pequena viagem à Itália, servida à sua mesa.</h1>
+        <p class="hero__lead">Receitas artesanais, recheios generosos e praticidade para transformar qualquer refeição em um encontro especial.</p>
+        <div class="hero__actions">
+          <a class="button button--gold" href="#sabores">Descobrir sabores</a>
+          <button class="button button--ghost js-whatsapp" type="button" data-context="Vim pelo site e quero receber o catálogo">Receber o catálogo</button>
+        </div>
+        <a class="hero__scroll" href="#experiencia">Role para saborear <span aria-hidden="true">↓</span></a>
+      </div>
+    </section>
+
+    <section class="mood section" id="experiencia">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">La dolce vita começa à mesa</p>
+          <h2>Qual sabor combina com o seu dia?</h2>
+          <p>Escolha um momento. A gente apresenta um caminho delicioso — sem carrinho, sem complicação.</p>
+        </div>
+        <div class="mood__choices reveal" role="group" aria-label="Escolha uma ocasião">
+          <button class="mood-card" type="button" data-recommend="marmita-nhoque">
+            <span class="mood-card__number">01</span>
+            <strong>Quero praticidade</strong>
+            <span>Uma refeição acolhedora, pronta em poucos minutos.</span>
+          </button>
+          <button class="mood-card" type="button" data-recommend="nhoque-recheado">
+            <span class="mood-card__number">02</span>
+            <strong>Almoço em família</strong>
+            <span>Recheio generoso para uma mesa cheia de conversa.</span>
+          </button>
+          <button class="mood-card" type="button" data-recommend="pao-queijo">
+            <span class="mood-card__number">03</span>
+            <strong>Um café especial</strong>
+            <span>Pão de queijo gourmet para servir ainda quentinho.</span>
+          </button>
+        </div>
+        <div class="recommendation" id="recommendation" aria-live="polite" hidden></div>
+      </div>
+    </section>
+
+    <section class="products section" id="sabores">
+      <div class="container">
+        <div class="section-heading section-heading--split reveal">
+          <div>
+            <p class="eyebrow">Il nostro menu</p>
+            <h2>Encontre o seu próximo favorito.</h2>
+          </div>
+          <p>Fotos reais, sabores variados e produtos congelados para preparar quando a vontade chegar.</p>
+        </div>
+        <div class="filters reveal" role="group" aria-label="Filtrar produtos">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true">Todos</button>
+          <button class="filter" type="button" data-filter="nhoques" aria-pressed="false">Nhoques</button>
+          <button class="filter" type="button" data-filter="marmitas" aria-pressed="false">Marmitinhas</button>
+          <button class="filter" type="button" data-filter="acompanhamentos" aria-pressed="false">Para acompanhar</button>
+        </div>
+        <div class="product-grid" id="product-grid"></div>
+      </div>
+    </section>
+
+    <section class="story section" id="quem-somos">
+      <div class="container story__grid">
+        <div class="story__visual reveal">
+          <img src="../assets/images/familia-sabor.webp" alt="Prato de nhoque Baziotti servido com molho e queijo">
+          <div class="story__seal"><span>Feito com</span><strong>cuidado</strong><span>todos os dias</span></div>
+        </div>
+        <div class="story__content reveal">
+          <p class="eyebrow">Chi siamo · Quem somos</p>
+          <h2>Da dedicação de uma família para a sua mesa.</h2>
+          <p class="story__lead">Com raízes familiares e dedicação total à qualidade, a Baziotti Massas se consolidou em Campinas e região com massas artesanais.</p>
+          <p>Somos especializados em nhoques artesanais congelados, desenvolvidos para oferecer praticidade, qualidade e excelente aceitação. Trabalhamos com produção diária e padronização, garantindo consistência no sabor e na apresentação.</p>
+          <div class="story__facts">
+            <div><strong>Artesanal</strong><span>Receitas com identidade</span></div>
+            <div><strong>Diário</strong><span>Cuidado na produção</span></div>
+            <div><strong>Prático</strong><span>Congelado para facilitar</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="packaging section">
+      <div class="container packaging__grid">
+        <div class="packaging__content reveal">
+          <p class="eyebrow">Da nossa cozinha para a sua</p>
+          <h2>Sabor caseiro, pronto para o seu tempo.</h2>
+          <p>As embalagens preservam as orientações de preparo, conservação e ingredientes de cada produto. Consulte sempre o rótulo da opção escolhida.</p>
+          <button class="button button--dark js-whatsapp" type="button" data-context="Quero saber mais sobre embalagens, preparo e sabores">Consultar um produto</button>
+        </div>
+        <div class="packaging__photos reveal">
+          <img src="../assets/images/embalagem-nhoque.webp" alt="Embalagem de nhoque Baziotti Massas">
+          <img src="../assets/images/embalagens.webp" alt="Produtos Baziotti Massas embalados">
+        </div>
+      </div>
+    </section>
+
+    <section class="regions section">
+      <div class="container regions__inner reveal">
+        <div>
+          <p class="eyebrow eyebrow--light">Onde estamos</p>
+          <h2>Sabores que chegam mais longe.</h2>
+          <p>Atendimento em Campinas e região. Consulte disponibilidade, retirada e condições para sua cidade.</p>
+        </div>
+        <ul aria-label="Cidades atendidas">
+          <li>Campinas</li><li>Jundiaí</li><li>Várzea Paulista</li><li>São Paulo</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cta section" id="contato">
+      <div class="container cta__inner reveal">
+        <p class="eyebrow">Pronto para experimentar?</p>
+        <h2>Leve um pouco da nossa mesa para a sua.</h2>
+        <p>Escolha se deseja consumir ou revender. A conversa já começa com o catálogo certo.</p>
+        <button class="button button--gold button--large js-whatsapp" type="button" data-context="Quero conhecer a Baziotti Massas">Conversar com a Baziotti</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img src="../assets/images/logo-baziotti.png" alt="Baziotti Massas">
+        <p>Massas artesanais congeladas, feitas para aproximar pessoas em volta da mesa.</p>
+      </div>
+      <div>
+        <h2>Navegue</h2>
+        <a href="#sabores">Produtos</a><a href="#quem-somos">Quem somos</a><a href="#experiencia">Experiência</a>
+      </div>
+      <div>
+        <h2>Fale conosco</h2>
+        <a href="https://wa.me/5519997012034" target="_blank" rel="noopener">WhatsApp · (19) 99701-2034</a>
+        <a href="mailto:baziottimassas@hotmail.com">baziottimassas@hotmail.com</a>
+        <a href="https://www.instagram.com/baziottimassas" target="_blank" rel="noopener">Instagram · @baziottimassas</a>
+      </div>
+      <div>
+        <h2>Atendimento</h2>
+        <p>Campinas · Jundiaí<br>Várzea Paulista · São Paulo</p>
+        <button class="footer__button js-whatsapp" type="button" data-context="Quero consultar atendimento na minha cidade">Consultar região</button>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year"></span> Baziotti Massas</span>
+    </div>
+  </footer>
+
+  <div class="drawer" id="product-drawer" aria-hidden="true">
+    <button class="drawer__backdrop" type="button" data-close-drawer aria-label="Fechar detalhes"></button>
+    <article class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <button class="drawer__close" type="button" data-close-drawer aria-label="Fechar">×</button>
+      <div id="drawer-content"></div>
+    </article>
+  </div>
+
+  <div class="whatsapp-modal" id="whatsapp-modal" aria-hidden="true">
+    <button class="modal__backdrop" type="button" data-close-whatsapp aria-label="Fechar"></button>
+    <section class="whatsapp-modal__panel" role="dialog" aria-modal="true" aria-labelledby="whatsapp-title">
+      <button class="modal__close" type="button" data-close-whatsapp aria-label="Fechar">×</button>
+      <p class="eyebrow">Atendimento personalizado</p>
+      <h2 id="whatsapp-title">Será para consumir ou revender?</h2>
+      <p>Assim preparamos a conversa e enviamos o catálogo certo para você.</p>
+      <div class="audience-grid">
+        <button class="audience-card" type="button" data-audience="consumir">
+          <span class="audience-card__icon">
+            <img src="../assets/icons/icon-cutlery.svg" alt="" width="58" height="58">
+          </span>
+          <strong>Quero consumir</strong><span>Para minha mesa</span>
+        </button>
+        <button class="audience-card" type="button" data-audience="revender">
+          <span class="audience-card__icon">
+            <img src="../assets/icons/icon-reseller.svg" alt="" width="58" height="58">
+          </span>
+          <strong>Quero revender</strong><span>Para meu comércio</span>
+        </button>
+      </div>
+      <small>Você será direcionado ao WhatsApp com uma mensagem pronta e o catálogo correspondente.</small>
+    </section>
+  </div>
+
+  <script src="../assets/scripts/site.js" defer></script>
+</body>
+</html>
