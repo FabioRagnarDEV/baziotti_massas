@@ -74,6 +74,9 @@
     const product = products.find(item => item.id === id);
     if (!product) return;
     lastFocus = document.activeElement;
+
+    let selectedFlavor = null;
+
     $('#drawer-content').innerHTML = `
       <div class="drawer-product">
         <img class="drawer-product__image" src="${assetPath(product.image)}" alt="${escapeHTML(product.name)}">
@@ -83,25 +86,82 @@
           <p>${escapeHTML(product.summary)}</p>
           <section class="drawer-product__section">
             <h3>Sabores</h3>
-            <div class="chips">${product.flavors.map(flavor => `<span class="chip">${escapeHTML(flavor)}</span>`).join('')}</div>
+            <p class="flavor-hint" id="flavor-hint">Escolha um sabor para continuar</p>
+            <div class="chips" role="group" aria-label="Sabores disponíveis">
+              ${product.flavors.map(flavor =>
+                `<button class="chip" type="button" data-flavor="${escapeHTML(flavor)}" aria-pressed="false">${escapeHTML(flavor)}</button>`
+              ).join('')}
+            </div>
           </section>
           <section class="drawer-product__section">
             <h3>Embalagem e preparo</h3>
             <p>${escapeHTML(product.details)}</p>
           </section>
           <div class="drawer-product__actions">
-            <button class="button button--dark" id="drawer-whatsapp" type="button">Consultar este produto</button>
+            <button class="button button--dark" id="drawer-order" type="button" disabled aria-disabled="true">
+              Escolha um sabor
+            </button>
             <button class="button" id="drawer-catalog" type="button">Receber catálogo</button>
           </div>
         </div>
       </div>`;
-    $('#drawer-whatsapp').addEventListener('click', () => openWhatsapp(`Quero consultar ${product.name}`));
-    $('#drawer-catalog').addEventListener('click', () => openWhatsapp(`Quero receber o catálogo e conhecer ${product.name}`));
+
+    // Seleção de sabor
+    const hint      = $('#flavor-hint');
+    const orderBtn  = $('#drawer-order');
+
+    $$('.chip', $('#drawer-content')).forEach(chip => {
+      chip.addEventListener('click', () => {
+        // desseleciona todos
+        $$('.chip', $('#drawer-content')).forEach(c => {
+          c.classList.remove('is-selected');
+          c.setAttribute('aria-pressed', 'false');
+        });
+        // seleciona o clicado
+        chip.classList.add('is-selected');
+        chip.setAttribute('aria-pressed', 'true');
+        selectedFlavor = chip.dataset.flavor;
+
+        // atualiza hint
+        hint.textContent = `Sabor selecionado: ${selectedFlavor}`;
+        hint.classList.add('has-selection');
+
+        // habilita e atualiza botão
+        orderBtn.disabled = false;
+        orderBtn.setAttribute('aria-disabled', 'false');
+        orderBtn.textContent = `Pedir — ${selectedFlavor}`;
+      });
+    });
+
+    // Clique em "Pedir — [sabor]" → abre WhatsApp direto com sabor no contexto
+    orderBtn.addEventListener('click', () => {
+      if (!selectedFlavor) return;
+      const message = [
+        'Olá, Baziotti Massas! 👋',
+        '',
+        `Tenho interesse no produto *${product.name}*`,
+        `Sabor escolhido: *${selectedFlavor}*`,
+        '',
+        'Poderia me informar disponibilidade, preço e condições de entrega?'
+      ].join('\n');
+      window.open(
+        `https://wa.me/5519997012034?text=${encodeURIComponent(message)}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    });
+
+    // Catálogo — mantém fluxo original com modal de público
+    $('#drawer-catalog').addEventListener('click', () =>
+      openWhatsapp(`Quero receber o catálogo e conhecer ${product.name}`)
+    );
+
     const drawer = $('#product-drawer');
     drawer.classList.add('is-open');
     drawer.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     $('.drawer__close').focus();
+
     if (updateURL) {
       const url = new URL(location.href);
       url.searchParams.set('produto', id);

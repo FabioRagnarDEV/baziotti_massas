@@ -91,25 +91,118 @@
   margin-bottom: 10px;
 }
 
+/* Instrução de seleção de sabor */
+.flavor-hint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 11px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color .3s;
+}
+
+.flavor-hint::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  animation: hint-pulse 1.6s ease-in-out infinite;
+}
+
+.flavor-hint.has-selection {
+  color: var(--green);
+}
+
+.flavor-hint.has-selection::before {
+  background: var(--green);
+  animation: none;
+}
+
+@keyframes hint-pulse {
+  0%, 100% { opacity: 1;   transform: scale(1); }
+  50%       { opacity: .4; transform: scale(.6); }
+}
+
+/* Grid de chips */
 .chips {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 
+/* Chip como botão selecionável */
 .chip {
   border: 1px solid var(--line);
   border-radius: 99px;
-  padding: 7px 11px;
+  padding: 7px 14px;
+  font-size: .76rem;
+  font: inherit;
   font-size: .76rem;
   background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background .2s, border-color .2s, color .2s, transform .15s, box-shadow .2s;
 }
 
+.chip:hover {
+  border-color: var(--green);
+  background: #f0f5f3;
+  transform: translateY(-1px);
+}
+
+.chip:focus-visible {
+  outline: 3px solid #f2c76c;
+  outline-offset: 2px;
+}
+
+.chip.is-selected {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(18,63,53,.25);
+  transform: translateY(-2px);
+}
+
+/* Ações do drawer */
 .drawer-product__actions {
   display: flex;
   gap: 10px;
   flex-wrap: wrap;
-  margin-top: 15px;
+  margin-top: 20px;
+}
+
+/* Botão de pedir desabilitado enquanto nenhum sabor é selecionado */
+#drawer-order {
+  flex: 1;
+  min-width: 180px;
+  transition: background .3s, border-color .3s, opacity .3s, transform .25s, box-shadow .25s;
+  position: relative;
+  overflow: hidden;
+}
+
+#drawer-order:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+#drawer-order:not(:disabled) {
+  background: #167d51;
+  border-color: #167d51;
+  animation: order-ready .4s cubic-bezier(.2,.8,.2,1);
+}
+
+@keyframes order-ready {
+  0%   { transform: scale(.97); }
+  60%  { transform: scale(1.03); }
+  100% { transform: scale(1); }
 }
 
 .whatsapp-modal {
