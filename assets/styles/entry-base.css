@@ -12,3 +12,7 @@ h1{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;letter-spa
 .italian-stripe{display:grid;grid-template-columns:1fr 1fr 1fr;height:5px;width:100%;position:relative;z-index:120}
 .italian-stripe i:nth-child(1){background:#16844b}.italian-stripe i:nth-child(2){background:#fff}.italian-stripe i:nth-child(3){background:#cf2c3a}
 .entrance__button:focus-visible{outline:3px solid #f2c76c;outline-offset:4px}
+
+/* Textura de azulejo toscano no fundo da entrada */
+.entrance__grain{position:absolute;inset:0;pointer-events:none}
+.entrance__grain::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50'%3E%3Cpolygon points='25,2 48,25 25,48 2,25' fill='none' stroke='%23e8c46a' stroke-width='0.55' opacity='0.13'/%3E%3C/svg%3E");background-size:50px 50px}

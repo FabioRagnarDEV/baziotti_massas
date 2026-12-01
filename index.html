@@ -15,7 +15,10 @@
 </head>
 <body class="entrance-page">
   <div class="italian-stripe" aria-hidden="true"><i></i><i></i><i></i></div>
+
   <main class="entrance" id="main-content">
+
+    <!-- Cena de fundo (imagem + brilho + grain + folhas) -->
     <div class="entrance__scene" aria-hidden="true">
       <div class="entrance__glow"></div>
       <div class="entrance__grain"></div>
@@ -23,9 +26,20 @@
       <span class="entrance__leaf entrance__leaf--two"></span>
     </div>
 
+    <!-- Canvas de partículas douradas ambientes -->
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+
+    <!-- Conteúdo central -->
     <section class="entrance__content" aria-labelledby="welcome-title">
-      <img class="entrance__logo" src="assets/images/logo-baziotti-entry.png" alt="Baziotti Massas — Nhoques e Salgados" width="420" height="290">
-      <p class="entrance__eyebrow">Uma história servida à mesa</p>
+      <img
+        class="entrance__logo"
+        src="assets/images/logo-baziotti.png"
+        alt="Baziotti Massas — Nhoques e Salgados"
+        width="420"
+        height="290"
+      >
+      <!-- Texto preenchido dinamicamente pelo JS conforme horário -->
+      <p class="entrance__eyebrow" aria-live="polite">Uma história servida à mesa</p>
       <h1 id="welcome-title">Benvenuto alla<br>nostra tavola</h1>
       <p class="entrance__lead">Entre, sinta o aroma da cozinha e conheça sabores artesanais que transformam qualquer refeição em encontro.</p>
       <button class="entrance__button" id="enter-cantina" type="button">
@@ -34,13 +48,21 @@
       </button>
     </section>
 
-    <div class="door door--left" aria-hidden="true"><span></span></div>
+    <!-- Portas (velas animadas via JS + CSS) -->
+    <div class="door door--left"  aria-hidden="true"><span></span></div>
     <div class="door door--right" aria-hidden="true"><span></span></div>
-    <div class="transition-copy" aria-hidden="true">A tavola!</div>
+
+    <!-- Elementos de transição -->
+    <div class="transition-copy"  aria-hidden="true">A tavola!</div>
     <div class="transition-light" aria-hidden="true"></div>
     <div class="particles" id="particles" aria-hidden="true"></div>
+
   </main>
-  <noscript><p class="noscript">Ative o JavaScript ou <a href="cantina/">acesse a cantina diretamente</a>.</p></noscript>
+
+  <noscript>
+    <p class="noscript">Ative o JavaScript ou <a href="cantina/">acesse a cantina diretamente</a>.</p>
+  </noscript>
+
   <script src="assets/scripts/entry-effects.js" defer></script>
 </body>
 </html>

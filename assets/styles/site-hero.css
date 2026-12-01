@@ -13,9 +13,20 @@
 .hero__image {
   position: absolute;
   z-index: -2;
-  inset: 0;
+  inset: -6%;          /* margem extra para o paralaxe não revelar bordas */
   background: url("../images/hero-gnocchi.webp") center 53%/cover no-repeat;
+  transform-origin: center center;
+  will-change: transform, background-position;
   animation: hero-breathe 16s ease-in-out infinite alternate;
+  transition: filter 0.6s ease;
+}
+
+/* Ao hover no hero: pausa o breathe e ativa o "cozinhando" */
+.hero:hover .hero__image {
+  animation:
+    hero-bubble   3.2s ease-in-out infinite,
+    hero-drift    8s   ease-in-out infinite alternate;
+  filter: saturate(1.18) brightness(1.06);
 }
 
 .hero__shade {
@@ -23,12 +34,57 @@
   z-index: -1;
   inset: 0;
   background: linear-gradient(90deg,rgba(4,24,20,.88) 0%,rgba(4,24,20,.64) 48%,rgba(4,24,20,.2) 100%),linear-gradient(0deg,rgba(4,22,18,.72),transparent 55%);
+  transition: opacity 0.5s ease;
+}
+
+/* Sombra um pouco mais suave quando "cozinhando" */
+.hero:hover .hero__shade {
+  opacity: 0.88;
+}
+
+/* Vapor sutil que aparece no hover */
+.hero__steam {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(ellipse 60% 40% at 70% 60%, rgba(255,220,120,.06), transparent 70%),
+    radial-gradient(ellipse 40% 55% at 55% 40%, rgba(255,200,80,.04), transparent 65%);
+  transition: opacity 0.8s ease;
+}
+
+.hero:hover .hero__steam {
+  opacity: 1;
+  animation: steam-pulse 2.4s ease-in-out infinite;
 }
 
 @keyframes hero-breathe {
-  to {
-    transform: scale(1.035);
-  }
+  to { transform: scale(1.035); }
+}
+
+/* Borbulhar: zoom que sobe e desce ritmicamente */
+@keyframes hero-bubble {
+  0%   { transform: scale(1.06) translateY(0px); }
+  25%  { transform: scale(1.085) translateY(-6px) scaleX(1.012); }
+  50%  { transform: scale(1.07) translateY(-3px); }
+  75%  { transform: scale(1.09) translateY(-8px) scaleX(.992); }
+  100% { transform: scale(1.06) translateY(0px); }
+}
+
+/* Deriva lenta: a imagem passeia levemente para os lados */
+@keyframes hero-drift {
+  0%   { background-position: 50% 53%; }
+  33%  { background-position: 54% 50%; }
+  66%  { background-position: 46% 56%; }
+  100% { background-position: 52% 53%; }
+}
+
+/* Vapor pulsante */
+@keyframes steam-pulse {
+  0%, 100% { opacity: 1;    transform: translateY(0); }
+  50%       { opacity: 0.6; transform: translateY(-8px); }
 }
 
 .hero__content {

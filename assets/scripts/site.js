@@ -11,7 +11,7 @@
     },
     {
       id: 'nhoque-tradicional', category: 'nhoques', tag: 'Cinco sabores',
-      name: 'Nhoques tradicionais', image: 'assets/images/nhoque-tradicional.webp',
+      name: 'Nhoques tradicionais', image: 'assets/images/nhoques-tradicionais.jpeg',
       summary: 'Textura macia e sabores que combinam com diferentes molhos e momentos.',
       flavors: ['Batata','Mandioquinha','Abóbora cabotiá','Espinafre','Batata-doce'],
       details: 'Pacotes congelados de 1 kg. Complete o preparo com seu molho preferido e siga as orientações da embalagem.'
@@ -171,6 +171,63 @@
     elements.forEach(el => { el.classList.add('is-observed'); observer.observe(el); });
   }
 
+  function initializeHeroParallax() {
+    const hero      = $('.hero');
+    const heroImage = $('.hero__image');
+    if (!hero || !heroImage || reduceMotion) return;
+
+    let targetX = 0, targetY = 0;
+    let currentX = 0, currentY = 0;
+    let rafId = null;
+    let active = false;
+
+    const RANGE = 22; // px máximo de deslocamento
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+
+    function tick() {
+      currentX = lerp(currentX, targetX, 0.055);
+      currentY = lerp(currentY, targetY, 0.055);
+      heroImage.style.transform = `translate(${currentX}px, ${currentY}px)`;
+      rafId = requestAnimationFrame(tick);
+    }
+
+    hero.addEventListener('mouseenter', () => {
+      active = true;
+      cancelAnimationFrame(rafId);
+      tick();
+    }, { passive: true });
+
+    hero.addEventListener('mousemove', (e) => {
+      if (!active) return;
+      const rect = hero.getBoundingClientRect();
+      const nx   = (e.clientX - rect.left)  / rect.width  - 0.5; // -0.5 … +0.5
+      const ny   = (e.clientY - rect.top)   / rect.height - 0.5;
+      targetX = -nx * RANGE;
+      targetY = -ny * RANGE * 0.6;
+    }, { passive: true });
+
+    hero.addEventListener('mouseleave', () => {
+      active  = false;
+      targetX = 0;
+      targetY = 0;
+      // continua o lerp até voltar ao centro
+      function returnToCenter() {
+        currentX = lerp(currentX, 0, 0.07);
+        currentY = lerp(currentY, 0, 0.07);
+        heroImage.style.transform = `translate(${currentX}px, ${currentY}px)`;
+        if (Math.abs(currentX) > 0.1 || Math.abs(currentY) > 0.1) {
+          rafId = requestAnimationFrame(returnToCenter);
+        } else {
+          heroImage.style.transform = '';
+          cancelAnimationFrame(rafId);
+        }
+      }
+      cancelAnimationFrame(rafId);
+      returnToCenter();
+    }, { passive: true });
+  }
+
   function initializeNavigation() {
     const toggle = $('.menu-toggle');
     const nav = $('#site-nav');
@@ -213,6 +270,7 @@
     initializeNavigation();
     initializeFilters();
     initializeMood();
+    initializeHeroParallax();
     observeReveals();
     $('#year').textContent = new Date().getFullYear();
 
