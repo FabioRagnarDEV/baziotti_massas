@@ -1,11 +1,10 @@
-/* Hero da cantina */
-
 .hero {
   position: relative;
   min-height: calc(100svh - 124px);
   display: flex;
   align-items: flex-end;
   isolation: isolate;
+  overflow: hidden;
   color: #fff;
   background: #1a3029;
 }
@@ -13,19 +12,18 @@
 .hero__image {
   position: absolute;
   z-index: -2;
-  inset: -6%;          /* margem extra para o paralaxe não revelar bordas */
-  background: url("../images/hero-gnocchi.webp") center 53%/cover no-repeat;
+  inset: 0;
+  background: url("../images/hero-gnocchi.webp") center 53% / cover no-repeat;
   transform-origin: center center;
-  will-change: transform, background-position;
+  will-change: transform;
   animation: hero-breathe 16s ease-in-out infinite alternate;
   transition: filter 0.6s ease;
 }
 
-/* Ao hover no hero: pausa o breathe e ativa o "cozinhando" */
 .hero:hover .hero__image {
   animation:
-    hero-bubble   3.2s ease-in-out infinite,
-    hero-drift    8s   ease-in-out infinite alternate;
+    hero-bubble 3.2s ease-in-out infinite,
+    hero-drift  8s   ease-in-out infinite alternate;
   filter: saturate(1.18) brightness(1.06);
 }
 
@@ -33,16 +31,15 @@
   position: absolute;
   z-index: -1;
   inset: 0;
-  background: linear-gradient(90deg,rgba(4,24,20,.88) 0%,rgba(4,24,20,.64) 48%,rgba(4,24,20,.2) 100%),linear-gradient(0deg,rgba(4,22,18,.72),transparent 55%);
-  transition: opacity 0.5s ease;
+  background:
+    linear-gradient(to right,  rgba(4,24,20,.92) 0%, rgba(4,24,20,.62) 50%, rgba(4,24,20,.38) 100%),
+    linear-gradient(to top,    rgba(4,22,18,.78) 0%, transparent 55%);
 }
 
-/* Sombra um pouco mais suave quando "cozinhando" */
 .hero:hover .hero__shade {
   opacity: 0.88;
 }
 
-/* Vapor sutil que aparece no hover */
 .hero__steam {
   position: absolute;
   z-index: 0;
@@ -60,35 +57,8 @@
   animation: steam-pulse 2.4s ease-in-out infinite;
 }
 
-@keyframes hero-breathe {
-  to { transform: scale(1.035); }
-}
-
-/* Borbulhar: zoom que sobe e desce ritmicamente */
-@keyframes hero-bubble {
-  0%   { transform: scale(1.06) translateY(0px); }
-  25%  { transform: scale(1.085) translateY(-6px) scaleX(1.012); }
-  50%  { transform: scale(1.07) translateY(-3px); }
-  75%  { transform: scale(1.09) translateY(-8px) scaleX(.992); }
-  100% { transform: scale(1.06) translateY(0px); }
-}
-
-/* Deriva lenta: a imagem passeia levemente para os lados */
-@keyframes hero-drift {
-  0%   { background-position: 50% 53%; }
-  33%  { background-position: 54% 50%; }
-  66%  { background-position: 46% 56%; }
-  100% { background-position: 52% 53%; }
-}
-
-/* Vapor pulsante */
-@keyframes steam-pulse {
-  0%, 100% { opacity: 1;    transform: translateY(0); }
-  50%       { opacity: 0.6; transform: translateY(-8px); }
-}
-
 .hero__content {
-  padding: clamp(100px,14vh,170px) 0 60px;
+  padding: clamp(100px, 14vh, 170px) 0 60px;
 }
 
 .hero h1 {
@@ -123,8 +93,30 @@
   animation: bob 1.4s infinite;
 }
 
+@keyframes hero-breathe {
+  to { transform: scale(1.035); }
+}
+
+@keyframes hero-bubble {
+  0%   { transform: scale(1.06)  translateY(0px); }
+  25%  { transform: scale(1.085) translateY(-6px)  scaleX(1.012); }
+  50%  { transform: scale(1.07)  translateY(-3px); }
+  75%  { transform: scale(1.09)  translateY(-8px)  scaleX(.992); }
+  100% { transform: scale(1.06)  translateY(0px); }
+}
+
+@keyframes hero-drift {
+  0%   { background-position: 50% 53%; }
+  33%  { background-position: 54% 50%; }
+  66%  { background-position: 46% 56%; }
+  100% { background-position: 52% 53%; }
+}
+
+@keyframes steam-pulse {
+  0%, 100% { opacity: 1;    transform: translateY(0); }
+  50%       { opacity: 0.6; transform: translateY(-8px); }
+}
+
 @keyframes bob {
-  50% {
-    transform: translateY(5px);
-  }
+  50% { transform: translateY(5px); }
 }

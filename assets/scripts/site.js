@@ -106,34 +106,26 @@
         </div>
       </div>`;
 
-    // Seleção de sabor
-    const hint      = $('#flavor-hint');
-    const orderBtn  = $('#drawer-order');
+    const hint     = $('#flavor-hint');
+    const orderBtn = $('#drawer-order');
 
     $$('.chip', $('#drawer-content')).forEach(chip => {
       chip.addEventListener('click', () => {
-        // desseleciona todos
         $$('.chip', $('#drawer-content')).forEach(c => {
           c.classList.remove('is-selected');
           c.setAttribute('aria-pressed', 'false');
         });
-        // seleciona o clicado
         chip.classList.add('is-selected');
         chip.setAttribute('aria-pressed', 'true');
         selectedFlavor = chip.dataset.flavor;
-
-        // atualiza hint
         hint.textContent = `Sabor selecionado: ${selectedFlavor}`;
         hint.classList.add('has-selection');
-
-        // habilita e atualiza botão
         orderBtn.disabled = false;
         orderBtn.setAttribute('aria-disabled', 'false');
         orderBtn.textContent = `Pedir — ${selectedFlavor}`;
       });
     });
 
-    // Clique em "Pedir — [sabor]" → abre WhatsApp direto com sabor no contexto
     orderBtn.addEventListener('click', () => {
       if (!selectedFlavor) return;
       const message = [
@@ -151,7 +143,6 @@
       );
     });
 
-    // Catálogo — mantém fluxo original com modal de público
     $('#drawer-catalog').addEventListener('click', () =>
       openWhatsapp(`Quero receber o catálogo e conhecer ${product.name}`)
     );
@@ -241,7 +232,7 @@
     let rafId = null;
     let active = false;
 
-    const RANGE = 22; // px máximo de deslocamento
+    const RANGE = 22;
 
     function lerp(a, b, t) { return a + (b - a) * t; }
 
@@ -261,7 +252,7 @@
     hero.addEventListener('mousemove', (e) => {
       if (!active) return;
       const rect = hero.getBoundingClientRect();
-      const nx   = (e.clientX - rect.left)  / rect.width  - 0.5; // -0.5 … +0.5
+      const nx = (e.clientX - rect.left)  / rect.width  - 0.5;
       const ny   = (e.clientY - rect.top)   / rect.height - 0.5;
       targetX = -nx * RANGE;
       targetY = -ny * RANGE * 0.6;
@@ -271,7 +262,6 @@
       active  = false;
       targetX = 0;
       targetY = 0;
-      // continua o lerp até voltar ao centro
       function returnToCenter() {
         currentX = lerp(currentX, 0, 0.07);
         currentY = lerp(currentY, 0, 0.07);

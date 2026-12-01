@@ -1,5 +1,3 @@
-/* Cabeçalho e navegação principal */
-
 .site-header {
   position: sticky;
   z-index: 90;
@@ -29,13 +27,13 @@
   gap: 27px;
 }
 
-.site-nav>a {
+.site-nav > a {
   text-decoration: none;
   font-size: .86rem;
   font-weight: 600;
 }
 
-.site-nav>a:hover {
+.site-nav > a:hover {
   color: var(--wine);
 }
 

@@ -1,21 +1,8 @@
-/* ============================================================
-   Texturas e padrões decorativos — estilo cantina italiana
-   Aplicados via ::before / ::after sem alterar o layout base
-   ============================================================ */
-
-/* ----------------------------------------------------------
-   1. PADRÃO DE AZULEJO TOSCANO
-   Usado em seções de fundo claro (--paper / --cream)
-   Losangos dourados em grade, opacidade muito baixa
-   ---------------------------------------------------------- */
 @keyframes texture-drift {
   from { background-position: 0 0; }
   to   { background-position: 60px 60px; }
 }
 
-/* ----------------------------------------------------------
-   2. SEÇÃO MOOD — papel aged + losangos
-   ---------------------------------------------------------- */
 .mood {
   position: relative;
 }
@@ -25,17 +12,12 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  /* Losango dourado em SVG data-URI */
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpolygon points='30,4 56,30 30,56 4,30' fill='none' stroke='%23c49a3a' stroke-width='0.6' opacity='0.18'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpolygon points='30,4 56,30 30,56 4,30' fill='none' stroke='%23c49a3a' stroke-width='0.6' opacity='0.18'/%3E%3C/svg%3E");
   background-size: 60px 60px;
   opacity: 1;
   mix-blend-mode: multiply;
 }
 
-/* ----------------------------------------------------------
-   3. SEÇÃO STORY — textura de linho
-   ---------------------------------------------------------- */
 .story {
   position: relative;
 }
@@ -45,27 +27,11 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  /* Grade de linho: linhas verticais e horizontais finas */
   background-image:
-    repeating-linear-gradient(
-      0deg,
-      transparent,
-      transparent 11px,
-      rgba(139, 110, 72, 0.07) 11px,
-      rgba(139, 110, 72, 0.07) 12px
-    ),
-    repeating-linear-gradient(
-      90deg,
-      transparent,
-      transparent 11px,
-      rgba(139, 110, 72, 0.07) 11px,
-      rgba(139, 110, 72, 0.07) 12px
-    );
+    repeating-linear-gradient(0deg, transparent, transparent 11px, rgba(139,110,72,.07) 11px, rgba(139,110,72,.07) 12px),
+    repeating-linear-gradient(90deg, transparent, transparent 11px, rgba(139,110,72,.07) 11px, rgba(139,110,72,.07) 12px);
 }
 
-/* ----------------------------------------------------------
-   4. SEÇÃO PACKAGING — micro-ruído de papel
-   ---------------------------------------------------------- */
 .packaging {
   position: relative;
 }
@@ -75,16 +41,12 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.5'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.72' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.5'/%3E%3C/svg%3E");
   background-size: 180px 180px;
   opacity: 0.045;
   mix-blend-mode: multiply;
 }
 
-/* ----------------------------------------------------------
-   5. SEÇÃO REGIONS — granulação sobre fundo verde
-   ---------------------------------------------------------- */
 .regions {
   position: relative;
 }
@@ -94,31 +56,18 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  /* Padrão diagonal fino em tom dourado */
-  background-image:
-    repeating-linear-gradient(
-      45deg,
-      transparent,
-      transparent 18px,
-      rgba(214, 170, 60, 0.06) 18px,
-      rgba(214, 170, 60, 0.06) 19px
-    );
+  background-image: repeating-linear-gradient(45deg, transparent, transparent 18px, rgba(214,170,60,.06) 18px, rgba(214,170,60,.06) 19px);
 }
 
-/* Cruz de losango nos cantos da seção regions */
 .regions::after {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ccircle cx='60' cy='60' r='1.2' fill='%23d6aa3c' opacity='0.22'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ccircle cx='60' cy='60' r='1.2' fill='%23d6aa3c' opacity='0.22'/%3E%3C/svg%3E");
   background-size: 120px 120px;
 }
 
-/* ----------------------------------------------------------
-   6. SEÇÃO CTA — losangos sobre fundo bege
-   ---------------------------------------------------------- */
 .cta {
   position: relative;
 }
@@ -128,15 +77,11 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpolygon points='20,2 38,20 20,38 2,20' fill='none' stroke='%23b08840' stroke-width='0.5' opacity='0.2'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpolygon points='20,2 38,20 20,38 2,20' fill='none' stroke='%23b08840' stroke-width='0.5' opacity='0.2'/%3E%3C/svg%3E");
   background-size: 40px 40px;
   mix-blend-mode: multiply;
 }
 
-/* ----------------------------------------------------------
-   7. FOOTER — linhas diagonais sutis
-   ---------------------------------------------------------- */
 .footer {
   position: relative;
 }
@@ -146,20 +91,9 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image:
-    repeating-linear-gradient(
-      -45deg,
-      transparent,
-      transparent 28px,
-      rgba(255, 255, 255, 0.018) 28px,
-      rgba(255, 255, 255, 0.018) 29px
-    );
+  background-image: repeating-linear-gradient(-45deg, transparent, transparent 28px, rgba(255,255,255,.018) 28px, rgba(255,255,255,.018) 29px);
 }
 
-/* ----------------------------------------------------------
-   8. ORNAMENTOS — divisores entre seções
-   Adiciona um friso decorativo no topo de seções selecionadas
-   ---------------------------------------------------------- */
 .products::before,
 .packaging::after,
 .cta::after {
@@ -170,7 +104,6 @@
   pointer-events: none;
 }
 
-/* Friso ornamental no topo da seção de produtos */
 .products {
   position: relative;
 }
@@ -179,109 +112,66 @@
   top: 0;
   width: 100%;
   height: 6px;
-  background:
-    linear-gradient(90deg,
-      transparent 0%,
-      rgba(214, 166, 63, 0.18) 20%,
-      rgba(214, 166, 63, 0.45) 50%,
-      rgba(214, 166, 63, 0.18) 80%,
-      transparent 100%
-    );
+  background: linear-gradient(90deg, transparent 0%, rgba(214,166,63,.18) 20%, rgba(214,166,63,.45) 50%, rgba(214,166,63,.18) 80%, transparent 100%);
 }
 
-/* Linha ornamental no fim da seção packaging */
 .packaging::after {
   bottom: 0;
   width: 100%;
   height: 5px;
-  background:
-    linear-gradient(90deg,
-      transparent 0%,
-      rgba(139, 90, 50, 0.12) 20%,
-      rgba(139, 90, 50, 0.3) 50%,
-      rgba(139, 90, 50, 0.12) 80%,
-      transparent 100%
-    );
+  background: linear-gradient(90deg, transparent 0%, rgba(139,90,50,.12) 20%, rgba(139,90,50,.3) 50%, rgba(139,90,50,.12) 80%, transparent 100%);
 }
 
-/* Vinheta nas bordas do CTA */
 .cta::after {
   inset: 0;
   width: 100%;
   height: 100%;
-  background:
-    radial-gradient(ellipse at center,
-      transparent 55%,
-      rgba(160, 118, 56, 0.1) 100%
-    );
+  background: radial-gradient(ellipse at center, transparent 55%, rgba(160,118,56,.1) 100%);
 }
 
-/* ----------------------------------------------------------
-   9. TELA DE ENTRADA — padrão de azulejo no fundo da cena
-   ---------------------------------------------------------- */
-.entrance__scene::before {
-  /* já existe — não sobrescrevemos, adicionamos via grain */
-}
-
-/* Reforça o grain da entrada com um segundo padrão de azulejo */
 .entrance__grain::after {
   content: "";
   position: absolute;
   inset: 0;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50'%3E%3Cpolygon points='25,2 48,25 25,48 2,25' fill='none' stroke='%23e8c46a' stroke-width='0.5' opacity='0.12'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='50' height='50'%3E%3Cpolygon points='25,2 48,25 25,48 2,25' fill='none' stroke='%23e8c46a' stroke-width='0.5' opacity='0.12'/%3E%3C/svg%3E");
   background-size: 50px 50px;
   pointer-events: none;
 }
 
-/* ----------------------------------------------------------
-   10. HERO — vinheta lateral suave (aprofunda a atmosfera)
-   ---------------------------------------------------------- */
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background:
-    radial-gradient(ellipse 60% 100% at 90% 50%,
-      rgba(10, 30, 24, 0.22) 0%,
-      transparent 70%
-    );
+  background: radial-gradient(ellipse 60% 100% at 90% 50%, rgba(10,30,24,.22) 0%, transparent 70%);
 }
 
-/* ----------------------------------------------------------
-   11. MICRO-BORDA DOURADA nas cards de produto
-   ---------------------------------------------------------- */
 .product-card::before {
   content: "";
   position: absolute;
   z-index: 3;
   inset: 0;
   border-radius: 5px;
-  box-shadow: inset 0 0 0 1px rgba(214, 166, 63, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(214,166,63,.14);
   pointer-events: none;
-}
-
-/* ----------------------------------------------------------
-   12. MOOD CARDS — fundo de losangos dentro de cada card
-   ---------------------------------------------------------- */
-.mood-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpolygon points='15,1 29,15 15,29 1,15' fill='none' stroke='%23c49a3a' stroke-width='0.4' opacity='0.15'/%3E%3C/svg%3E");
-  background-size: 30px 30px;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity .3s;
 }
 
 .mood-card {
   position: relative;
   overflow: hidden;
+}
+
+.mood-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cpolygon points='15,1 29,15 15,29 1,15' fill='none' stroke='%23c49a3a' stroke-width='0.4' opacity='0.15'/%3E%3C/svg%3E");
+  background-size: 30px 30px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .3s;
 }
 
 .mood-card:hover::after,
